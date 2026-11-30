@@ -209,7 +209,6 @@
         #homeContainer { display: flex; flex-direction: column; gap: 16px; }
         .home-card-wrapper { display: flex; flex-direction: column; gap: 12px; }
         .home-unified-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
-        @media (max-width: 520px) { .home-unified-grid { grid-template-columns: 1fr; } }
         .unified-stat-box {
             background: var(--bg);
             border: 1px solid var(--border);
@@ -228,7 +227,6 @@
         .view-subtitle { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
         .tx-toolbar { display: flex; flex-direction: column; gap: 10px; background: var(--card-bg); padding: 14px; border-radius: var(--radius); border: 1px solid var(--border); }
         .tx-controls-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 10px; }
-        @media (max-width: 640px) { .tx-controls-row { grid-template-columns: 1fr; } }
         .tx-bulk-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
         .tx-bulk-bar.active { display: flex; }
         .tx-bulk-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -237,6 +235,73 @@
         .tx-summary-strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; padding-top: 8px; border-top: 1px dashed var(--border); }
         .charts-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
         .responsive-cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+        .menu-grid-mobile { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .menu-section-title { font-family: 'Oswald', sans-serif; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 12px 0 6px 0; }
+
+        @media (max-width: 767px) {
+            body { padding-bottom: 92px; }
+            header { padding: 12px 14px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+            .header-top { gap: 8px; }
+            .header-btn { width: 34px; height: 34px; font-size: 0.88rem; }
+            .account-badge { height: 34px; padding: 3px 10px; font-size: 0.78rem; max-width: 145px; }
+            .user-avatar-emoji { width: 22px; height: 22px; }
+            .month-selector { padding: 5px 10px; height: 36px; gap: 6px; }
+            .month-selector-title { font-size: 0.88rem; }
+
+            .nav-bar {
+                bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+                width: calc(100% - 20px);
+                max-width: 440px;
+                padding: 7px 8px;
+                gap: 2px;
+                border-radius: 28px;
+            }
+            .nav-item { flex: 1; width: auto; min-width: 0; padding: 4px 2px; font-size: 0.62rem; gap: 3px; }
+            .nav-item i { font-size: 1.15rem; }
+            .fab-btn { width: 44px; height: 44px; font-size: 1.2rem; margin: 0 4px; }
+
+            .container { padding: 14px 12px; }
+            .card { padding: 14px; }
+            .section-title { font-size: 1.02rem; }
+            .view-subtitle { font-size: 0.74rem; }
+
+            .home-unified-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+            .unified-stat-box { padding: 11px 10px; gap: 8px; }
+            .quick-kpi-label { font-size: 0.7rem; margin-bottom: 2px; }
+            .quick-kpi-value { font-size: 1.2rem; }
+            .unified-stat-box .icon-box { width: 32px; height: 32px; font-size: 0.95rem; }
+
+            .tx-toolbar { padding: 10px 12px; gap: 8px; }
+            .tx-controls-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .tx-controls-row #txSearchInput { grid-column: 1 / -1; }
+            .tx-controls-row .form-control { padding: 8px 10px; font-size: 0.84rem; }
+            .filter-chip { padding: 5px 10px; font-size: 0.7rem; }
+            .tx-bulk-bar { padding: 8px 10px; gap: 8px; }
+            .tx-bulk-actions .btn-sm { padding: 5px 8px; font-size: 0.72rem; }
+            .action-icon-btn { width: 30px; height: 30px; font-size: 0.82rem; }
+
+            .chart-container { min-height: 250px !important; }
+
+            .modal-content { padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)) 14px; max-height: 92vh; border-top-left-radius: 18px; border-top-right-radius: 18px; }
+            .modal-handle-bar { margin: 0 auto 10px auto; }
+            .modal-header { margin-bottom: 12px; }
+            .modal-header h3 { font-size: 1.08rem; }
+            .form-group { margin-bottom: 10px; }
+            .form-control, .custom-select-trigger { padding: 9px 10px; font-size: 0.88rem; }
+            .btn-primary { padding: 11px; font-size: 0.95rem; }
+            .icon-grid { grid-template-columns: repeat(6, 1fr); max-height: 120px; gap: 6px; }
+            .icon-option { padding: 8px 0; font-size: 1.15rem; }
+            .color-swatch { width: 32px; height: 32px; }
+
+            .menu-option { padding: 10px; margin-bottom: 0; gap: 8px; font-size: 0.8rem; border-radius: 10px; }
+            .menu-option .icon-box { width: 28px; height: 28px; font-size: 0.95rem; }
+            .calc-btn { padding: 12px; font-size: 1rem; }
+        }
+
+        @media (max-width: 350px) {
+            .home-unified-grid, .menu-grid-mobile { grid-template-columns: 1fr; }
+        }
+
         @media (min-width: 768px) {
             .charts-grid { grid-template-columns: 1.5fr 1fr; align-items: stretch; }
             .responsive-cards-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
@@ -1097,25 +1162,24 @@
             <div class="modal-handle-bar" onclick="closeMenuModal()"></div>
             <div class="modal-header"><h3>Menu Principal</h3><button class="close-btn-minimal" onclick="closeMenuModal()">✕</button></div>
             
-            <button class="menu-option" onclick="closeMenuModal(); setTimeout(openProfileModal, 150);"><div class="icon-box" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;"><i class="fa-solid fa-user"></i></div> <span>Meu Perfil</span></button>
-            <button class="menu-option" onclick="closeMenuModal(); switchView('categories', null)"><div class="icon-box" style="background: rgba(248, 113, 113, 0.15); color: #F87171;"><i class="fa-solid fa-tags"></i></div> <span>Categorias</span></button>
-            <button class="menu-option" onclick="closeMenuModal(); switchView('goals', null)"><div class="icon-box" style="background: rgba(236, 72, 153, 0.15); color: #EC4899;"><i class="fa-solid fa-bullseye"></i></div> <span>Metas de Economia</span></button>
-            <button class="menu-option" onclick="closeMenuModal(); switchView('vault', null)"><div class="icon-box" style="background: rgba(251, 191, 36, 0.15); color: #FBBF24;"><i class="fa-solid fa-vault"></i></div> <span>Cofre & Rendimento</span></button>
-            <button class="menu-option" onclick="closeMenuModal(); openCalcModal()"><div class="icon-box" style="background: rgba(16, 185, 129, 0.15); color: #10B981;"><i class="fa-solid fa-calculator"></i></div> <span>Calculadora</span></button>
-            <button class="menu-option" onclick="closeMenuModal(); openReportModal()"><div class="icon-box" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;"><i class="fa-solid fa-file-invoice-dollar"></i></div> <span>Relatório Mensal</span></button>
-            
-            <div style="height: 1px; background: var(--border); margin: 15px 0;"></div>
-            
-            <!-- NOVO BOTAO EXPORTAR CSV -->
-            <button class="menu-option" onclick="exportarCSV()"><div class="icon-box" style="background: rgba(16, 185, 129, 0.15); color: var(--success);"><i class="fa-solid fa-file-csv"></i></div> <span>Exportar Extrato (CSV)</span></button>
-            
-            <button class="menu-option" onclick="exportBackup()"><div class="icon-box" style="background: rgba(16, 185, 129, 0.15); color: var(--success);"><i class="fa-solid fa-download"></i></div> <span>Exportar Backup (JSON)</span></button>
-            <button class="menu-option" onclick="triggerImport()"><div class="icon-box" style="background: rgba(245, 158, 11, 0.15); color: var(--warning);"><i class="fa-solid fa-upload"></i></div> <span>Importar Backup (JSON)</span></button>
-            <input type="file" id="importBackupFile" accept=".json" style="display: none;" onchange="handleImportBackup(event)">
-            
-            <div style="height: 1px; background: var(--border); margin: 15px 0;"></div>
+            <div class="menu-section-title" style="margin-top: 0;">Planejamento &amp; Ferramentas</div>
+            <div class="menu-grid-mobile">
+                <button class="menu-option" onclick="closeMenuModal(); switchView('categories', null)"><div class="icon-box" style="background: rgba(244, 114, 182, 0.15); color: #F472B6;"><i class="fa-solid fa-tags"></i></div> <span>Categorias</span></button>
+                <button class="menu-option" onclick="closeMenuModal(); switchView('goals', null)"><div class="icon-box" style="background: rgba(236, 72, 153, 0.15); color: #EC4899;"><i class="fa-solid fa-bullseye"></i></div> <span>Metas</span></button>
+                <button class="menu-option" onclick="closeMenuModal(); switchView('vault', null)"><div class="icon-box" style="background: rgba(234, 179, 8, 0.15); color: #EAB308;"><i class="fa-solid fa-vault"></i></div> <span>Cofres</span></button>
+                <button class="menu-option" onclick="closeMenuModal(); openCalcModal()"><div class="icon-box" style="background: rgba(16, 185, 129, 0.15); color: #10B981;"><i class="fa-solid fa-calculator"></i></div> <span>Calculadora</span></button>
+                <button class="menu-option" onclick="closeMenuModal(); openReportModal()"><div class="icon-box" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;"><i class="fa-solid fa-file-invoice-dollar"></i></div> <span>Relatório</span></button>
+                <button class="menu-option" onclick="closeMenuModal(); setTimeout(openProfileModal, 150);"><div class="icon-box" style="background: rgba(96, 165, 250, 0.15); color: #60A5FA;"><i class="fa-solid fa-user"></i></div> <span>Meu Perfil</span></button>
+            </div>
 
-            <button class="menu-option" onclick="closeMenuModal(); openWipeModal()"><div class="icon-box" style="background: rgba(239, 68, 68, 0.15); color: var(--danger);"><i class="fa-solid fa-rotate-right"></i></div> <span style="color: var(--danger);">Redefinir Aplicativo</span></button>
+            <div class="menu-section-title">Conta &amp; Dados</div>
+            <div class="menu-grid-mobile">
+                <button class="menu-option" onclick="exportarCSV()"><div class="icon-box" style="background: rgba(34, 197, 94, 0.15); color: #22C55E;"><i class="fa-solid fa-file-csv"></i></div> <span>Exportar CSV</span></button>
+                <button class="menu-option" onclick="exportBackup()"><div class="icon-box" style="background: rgba(20, 184, 166, 0.15); color: #14B8A6;"><i class="fa-solid fa-download"></i></div> <span>Exportar JSON</span></button>
+                <button class="menu-option" onclick="triggerImport()"><div class="icon-box" style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;"><i class="fa-solid fa-upload"></i></div> <span>Importar JSON</span></button>
+                <button class="menu-option" onclick="closeMenuModal(); openWipeModal()"><div class="icon-box" style="background: rgba(239, 68, 68, 0.15); color: #EF4444;"><i class="fa-solid fa-rotate-right"></i></div> <span>Redefinir App</span></button>
+            </div>
+            <input type="file" id="importBackupFile" accept=".json" style="display: none;" onchange="handleImportBackup(event)">
         </div>
     </div>
 
