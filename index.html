@@ -238,7 +238,7 @@
         box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.28);
       }
       /* Keep desktop top bar strictly desktop */
-      header .hidden.md\:flex { display: none !important; }
+      header .hidden.md\:flex, header [class*="md:flex"] { display: none !important; }
       /* Clean mobile container spacing above floating dock */
       main.container-fluid {
         padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
@@ -393,7 +393,7 @@
   </header>
 
   <!-- MOBILE FIXED FLOATING PILL MENU -->
-  <nav aria-label="Menu fixo mobile" class="hidden" class="md:hidden fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-16px)] max-w-[440px] rounded-full pill-dock px-1.5 py-1.5 flex items-center justify-between gap-0.5" style="bottom: max(12px, env(safe-area-inset-bottom));">
+  <nav aria-label="Menu fixo mobile" class="hidden" style="bottom: max(12px, env(safe-area-inset-bottom));">
     <button type="button" data-mob-tab="lancamentos" class="mob-pill-btn is-active flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Lançamentos">
       <i data-lucide="wallet" class="h-4 w-4 shrink-0"></i>
       <span class="text-[9.5px] leading-none truncate w-full text-center">Início</span>
@@ -2308,6 +2308,7 @@
       renderMonthLabels(); renderKPIs(); renderSmartAlerts();
       renderCalendar(); renderEntries(); renderCardsTab(); renderLoansTab(); renderCategoriesTab(); renderSummaryTab();
       if (currentTab==='graficos') renderCharts();
+      if (typeof window.__syncMobileApp === 'function') window.__syncMobileApp();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2898,7 +2899,7 @@
         } else if (mTab === 'graficos') {
           container.innerHTML = `<div class="panel rounded-2xl p-4 space-y-2"><p class="text-sm font-bold txt">Evolução ${mYear}</p><div class="relative h-60"><canvas id="mobTrendCanvas"></canvas></div></div>`;
           const keys = state.order.filter(k=>k.startsWith(mYear+'-'));
-          new Chart(document.getElementById('mobTrendCanvas').getContext('2d'), {
+          if(window._mobTrendChart){window._mobTrendChart.destroy();} window._mobTrendChart = new Chart(document.getElementById('mobTrendCanvas').getContext('2d'), {
             type:'bar',
             data:{labels:keys.map(k=>state.months[k].label),datasets:[
               {label:'Ganhos',data:keys.map(k=>getMonthTotals(k).ganhos),backgroundColor:'#059669',borderRadius:4},
