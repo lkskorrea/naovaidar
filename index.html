@@ -2506,6 +2506,36 @@
       if (trendChart) trendChart.resize();
       if (categoryChart) categoryChart.resize();
     });
+
+    // === DESKTOP PWA FULLSCREEN ON LAUNCH ===
+    (function initDesktopInstalledFullscreen() {
+      const isDesktop = window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
+      const isInstalled =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: window-controls-overlay)').matches ||
+        navigator.standalone === true;
+
+      if (!isDesktop || !isInstalled) return;
+
+      const tryFullscreen = () => {
+        if (document.fullscreenElement || !document.documentElement.requestFullscreen) return;
+        document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      };
+
+      // Tenta na abertura (alguns navegadores bloqueiam sem gesto do usuário)
+      window.addEventListener('DOMContentLoaded', () => setTimeout(tryFullscreen, 120), { once: true });
+
+      // Garante entrada em tela cheia no primeiro clique/tecla se o navegador bloqueou no load
+      const onFirstGesture = () => {
+        tryFullscreen();
+        document.removeEventListener('pointerdown', onFirstGesture);
+        document.removeEventListener('keydown', onFirstGesture);
+      };
+      document.addEventListener('pointerdown', onFirstGesture, { once: true });
+      document.addEventListener('keydown', onFirstGesture, { once: true });
+    })();
+
     renderAll();
 
     // === CLOUD SYNC (FIREBASE FIRESTORE + LOCALSTORAGE CACHE) ===
@@ -3286,7 +3316,7 @@ document.getElementById('saldoForm').addEventListener('submit',(e)=>{e.preventDe
           name: 'Controle Financeiro',
           short_name: 'Finanças',
           description: 'Acompanhe ganhos, gastos, cartões, empréstimos e metas.',
-          display: 'standalone',
+          display: 'standalone', display_override: ['window-controls-overlay', 'fullscreen', 'standalone'], launch_handler: { client_mode: 'focus-existing' },
           orientation: 'portrait',
           start_url: location.href.split('#')[0],
           background_color: '#0B1120',
