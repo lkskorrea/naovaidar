@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" id="themeColorMeta" content="#F3F3F3" />
+  <meta name="theme-color" id="themeColorMeta" content="#F4F6FA" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Finanças" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230F172A'/%3E%3Crect x='46' y='62' width='100' height='68' rx='14' fill='none' stroke='%2310B981' stroke-width='10'/%3E%3Ccircle cx='120' cy='96' r='9' fill='%2310B981'/%3E%3Cpath d='M56 62V54a14 14 0 0 1 14-14h58' fill='none' stroke='%2310B981' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="manifest" id="pwaManifestLink" href="./manifest.json" />
+  <link rel="manifest" id="pwaManifestLink" />
   <title>Trocado — Finanças Pessoais</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2214%22%20fill%3D%22%23EAB308%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210.5%22%20stroke%3D%22%23FEF9C3%22%20stroke-width%3D%221.25%22%20opacity%3D%220.7%22%2F%3E%3Cpath%20d%3D%22M16%209.5v13M19%2012.7c-.6-.9-1.6-1.4-3-1.4-1.7%200-2.9.9-2.9%202.1%200%202.7%205.8%201.5%205.8%204.4%200%201.4-1.2%202.4-3%202.4-1.4%200-2.5-.5-3.1-1.5%22%20stroke%3D%22%23451A03%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -25,70 +25,86 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F3F3F3;
-      --surface: #FFFFFF;
-      --surface-card: #FFFFFF;
-      --surface-alt: #F9F9F9;
-      --border: #E5E5E5;
-      --border-strong: #D1D1D1;
-      --ink: #1B1B1B;
-      --ink-2: #5C5C5C;
-      --ink-3: #767676;
-      --accent: #0067C0;
-      --accent-soft: rgba(0, 103, 192, 0.10);
-      --sage: #0F7B0F;
-      --sage-soft: rgba(15, 123, 15, 0.10);
-      --terra: #C19C00;
-      --terra-soft: rgba(193, 156, 0, 0.12);
-      --coral: #C42B1C;
-      --coral-soft: rgba(196, 43, 28, 0.10);
-      --hero-bg: #0067C0;
-      --hero-neg: #C42B1C;
-      --hero-ink: #FFFFFF;
+      --bg: #EEF2F7;
+      --bg-gradient: radial-gradient(circle at 14% 8%, rgba(255,255,255,0.96) 0%, rgba(242,245,250,0.4) 40%, rgba(242,245,250,0) 65%),
+                     radial-gradient(circle at 82% 85%, rgba(124,151,201,0.14) 0%, rgba(220,229,244,0) 52%),
+                     radial-gradient(circle at 28% 92%, rgba(221,107,100,0.10) 0%, rgba(235,241,250,0) 48%),
+                     linear-gradient(160deg, #F6F7FA 0%, #E7ECF4 52%, #DFE6F3 100%);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #FFFFFF;
+      --surface-card: rgba(255, 255, 255, 0.76);
+      --surface-glass: rgba(255, 255, 255, 0.54);
+      --surface-alt: rgba(241, 244, 249, 0.85);
+      --border: rgba(15, 23, 42, 0.06);
+      --border-strong: rgba(15, 23, 42, 0.11);
+      --ink: #2C3344;
+      --ink-2: #525866;
+      --ink-3: #8A919E;
+      --accent: #2B3242;
+      --accent-soft: rgba(13, 13, 15, 0.06);
+      --blue-soft-accent: #7C97C9;
+      --blue-soft-bg: rgba(124, 151, 201, 0.12);
+      --sage: #6987BD;
+      --sage-soft: rgba(124, 151, 201, 0.12);
+      --terra: #C07A2E;
+      --terra-soft: rgba(245, 180, 90, 0.16);
+      --coral: #D0827F;
+      --coral-soft: rgba(208, 130, 127, 0.11);
+      --hero-bg: rgba(255, 255, 255, 0.82);
+      --hero-neg: rgba(254, 236, 235, 0.88);
+      --hero-ink: #2C3344;
+      --shadow-card: 0 12px 34px -18px rgba(72, 92, 130, 0.14), inset 0 1px 0 rgba(255,255,255,0.9);
+      --shadow-soft: 0 4px 16px -6px rgba(72, 92, 130, 0.08), inset 0 1px 0 rgba(255,255,255,0.85);
       color-scheme: light;
     }
 
     html.dark {
-      --bg: #202020;
-      --surface: #2B2B2B;
-      --surface-card: #2B2B2B;
-      --surface-alt: #323232;
-      --border: #3D3D3D;
-      --border-strong: #4F4F4F;
-      --ink: #FFFFFF;
-      --ink-2: #CCCCCC;
-      --ink-3: #9D9D9D;
-      --accent: #60CDFF;
-      --accent-soft: rgba(96, 205, 255, 0.14);
-      --sage: #6CCB5F;
-      --sage-soft: rgba(108, 203, 95, 0.14);
-      --terra: #FCE100;
-      --terra-soft: rgba(252, 225, 0, 0.14);
-      --coral: #FF99A4;
-      --coral-soft: rgba(255, 153, 164, 0.14);
-      --hero-bg: #005FB8;
-      --hero-neg: #C42B1C;
-      --hero-ink: #FFFFFF;
+      --bg: #141821;
+      --bg-gradient: radial-gradient(circle at 18% 12%, rgba(124,151,201,0.09) 0%, rgba(14,16,21,0) 45%),
+                     radial-gradient(circle at 86% 88%, rgba(208,130,127,0.08) 0%, rgba(14,16,21,0) 48%),
+                     linear-gradient(155deg, #141821 0%, #1A202D 55%, #131720 100%);
+      --surface: rgba(24, 28, 38, 0.78);
+      --surface-solid: #181C26;
+      --surface-card: rgba(24, 28, 38, 0.76);
+      --surface-glass: rgba(28, 33, 45, 0.62);
+      --surface-alt: rgba(34, 40, 54, 0.82);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --ink: #F5F7FA;
+      --ink-2: #B5BDCC;
+      --ink-3: #7A8497;
+      --accent: #FFFFFF;
+      --accent-soft: rgba(255, 255, 255, 0.10);
+      --blue-soft-accent: #96B0DC;
+      --blue-soft-bg: rgba(143, 174, 240, 0.16);
+      --sage: #96B0DC;
+      --sage-soft: rgba(143, 174, 240, 0.16);
+      --terra: #F4C46A;
+      --terra-soft: rgba(244, 196, 106, 0.15);
+      --coral: #E29E9B;
+      --coral-soft: rgba(238, 126, 119, 0.16);
+      --hero-bg: rgba(24, 28, 38, 0.86);
+      --hero-neg: rgba(58, 22, 24, 0.85);
+      --hero-ink: #F5F7FA;
+      --shadow-card: 0 16px 36px -18px rgba(0, 0, 0, 0.60);
+      --shadow-soft: 0 6px 18px -8px rgba(38, 44, 59, 0.22);
       color-scheme: dark;
     }
 
     * { box-sizing: border-box; }
-    html { font-size: clamp(14px, 0.45vw + 12.2px, 16.5px); scroll-behavior: smooth; }
+    html { font-size: clamp(14px, 0.35vw + 12.6px, 15.5px); scroll-behavior: smooth; }
     .container-fluid {
       width: 100%;
-      max-width: 1600px;
+      max-width: 1620px;
       margin-left: auto;
       margin-right: auto;
-      padding-left: clamp(0.75rem, 2vw, 2rem);
-      padding-right: clamp(0.75rem, 2vw, 2rem);
-    }
-    @media (min-width: 1920px) {
-      .container-fluid { max-width: 1840px; }
     }
 
     html, body {
       margin: 0;
       background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
@@ -101,12 +117,31 @@
       letter-spacing: -0.02em;
     }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    /* Frosted Airy Cards */
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow-soft);
+      border-radius: 26px;
+    }
+    html.dark .panel { border-color: rgba(255, 255, 255, 0.08); }
+
+    .panel-glass {
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow-card);
+      border-radius: 26px;
+    }
+    html.dark .panel-glass { border-color: rgba(255, 255, 255, 0.09); }
+
     .panel-alt { background: var(--surface-alt); border: 1px solid var(--border); }
-    .topbar { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
-    .tag-gray { background: #D1D5DB; color: #374151; }
-    html.dark .tag-gray { background: rgba(148, 163, 184, 0.18); color: #CBD5E1; }
-    /* Privacy mode renders crisp masked bullets (R$ •••••) directly via fmt() */
+    .topbar { background: transparent; border-bottom: none; }
+    .tag-gray { background: rgba(124, 151, 201, 0.11); color: #4B6799; }
+    html.dark .tag-gray { background: rgba(143, 174, 240, 0.16); color: #B9CDF7; }
 
     .txt { color: var(--ink); }
     .txt-2 { color: var(--ink-2); }
@@ -116,61 +151,224 @@
     .txt-coral { color: var(--coral); }
     .bdr { border-color: var(--border); }
 
-    .hero-kpi { background: var(--hero-bg); color: var(--hero-ink); border: 1px solid transparent; box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.28); }
+    /* Soft Frosted Hero Card (replaces heavy black block with airy SugarCRM style) */
+    .hero-kpi {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: var(--shadow-card);
+      border-radius: 28px;
+    }
+    html.dark .hero-kpi { border-color: rgba(255, 255, 255, 0.10); }
     .hero-kpi.is-neg { background: var(--hero-neg); }
 
-    .btn-primary { background: var(--ink); color: var(--bg); transition: opacity .15s, transform .12s; }
+    .hero-kpi .hero-main-val { color: var(--ink); }
+    .hero-kpi .hero-sub-lbl { color: var(--ink-3); }
+    .hero-kpi .hero-track { background: rgba(124, 151, 201, 0.12); }
+    .hero-kpi .hero-fill { background: linear-gradient(90deg, #7C97C9 0%, #6987BD 100%); }
+
+    /* Inner Soft Pastel Tiles inside Hero Card */
+    .hero-mini-tile {
+      border-radius: 18px;
+      padding: 11px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .hero-mini-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(72,92,130,0.28); }
+    .hero-mini-tile.tone-dark  { background: #364054; color: #F7F9FC; }
+    .hero-mini-tile.tone-mid   { background: rgba(208, 130, 127, 0.11); color: #9B5552; border: 1px solid rgba(220,100,93,0.18); }
+    .hero-mini-tile.tone-light { background: rgba(124, 151, 201, 0.11); color: #46608F; border: 1px solid rgba(120,155,232,0.20); }
+    html.dark .hero-mini-tile.tone-dark  { background: #F5F7FA; color: #2B3242; }
+    html.dark .hero-mini-tile.tone-mid   { background: rgba(238,126,119,0.18); color: #FCA5A0; border-color: rgba(238,126,119,0.22); }
+    html.dark .hero-mini-tile.tone-light { background: rgba(143,174,240,0.18); color: #BDD0FA; border-color: rgba(143,174,240,0.22); }
+
+    /* Slim Left Icon Rail (SugarCRM style) */
+    .dash-sidebar {
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-card);
+      border-radius: 30px;
+    }
+    html.dark .dash-sidebar { border-color: rgba(255, 255, 255, 0.08); }
+
+    .dash-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: transparent;
+      transition: background-color .16s ease, color .16s ease, transform .12s ease;
+      text-align: left;
+    }
+    .dash-nav-btn:hover { background: rgba(124, 151, 201, 0.10); color: var(--ink); }
+    .dash-nav-btn.is-active {
+      background: #2B3242;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -10px rgba(38, 44, 59, 0.22);
+    }
+    html.dark .dash-nav-btn.is-active { background: #FFFFFF; color: #2B3242; }
+    .dash-side-section {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 0 14px;
+      margin-bottom: 6px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: #2B3242;
+      color: #FFFFFF;
+      transition: opacity .15s, transform .12s;
+    }
+    html.dark .btn-primary { background: #F5F7FA; color: #2B3242; }
     .btn-primary:hover { opacity: .88; }
     .btn-primary:active { transform: scale(.98); }
 
-    .btn-sage { background: var(--sage); color: #fff; transition: opacity .15s; }
-    html.dark .btn-sage { color: #0b1914; }
+    .btn-sage { background: #7C97C9; color: #FFFFFF; transition: opacity .15s; }
     .btn-sage:hover { opacity: .9; }
 
-    .btn-ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--border); transition: background-color .14s, color .14s; }
-    .btn-ghost:hover { background: var(--surface-alt); color: var(--ink); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-2);
+      border: 1px solid var(--border-strong);
+      transition: background-color .14s, color .14s, border-color .14s;
+    }
+    html.dark .btn-ghost { background: rgba(34, 40, 54, 0.72); }
+    .btn-ghost:hover { background: var(--surface-solid); color: var(--ink); }
 
     .nav-tab { color: var(--ink-2); border-radius: 9999px; transition: background-color .15s, color .15s; }
-    .nav-tab:hover { color: var(--ink); background: var(--surface); }
-    .nav-tab.is-active { background: var(--ink); color: var(--bg); font-weight: 700; }
+    .nav-tab:hover { color: var(--ink); background: rgba(124, 151, 201, 0.10); }
+    .nav-tab.is-active { background: #2B3242; color: #FFFFFF; font-weight: 700; }
+    html.dark .nav-tab.is-active { background: #FFFFFF; color: #2B3242; }
+
+    .circle-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      transition: transform .12s ease, background-color .15s ease;
+    }
+    html.dark .circle-icon-btn {
+      background: rgba(28, 33, 45, 0.80);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .circle-icon-btn:hover { background: var(--surface-solid); transform: translateY(-1px); }
+
+    /* Bottom Feature Cards (Pastel Blue / Coral / Single Black Accent matching SugarCRM) */
+    .black-pill-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: var(--shadow-soft);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    html.dark .black-pill-card { border-color: rgba(255, 255, 255, 0.08); }
+    .black-pill-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .black-pill-card.is-accent-black {
+      background: #2B3242;
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.08);
+    }
+    .black-pill-card.is-accent-blue {
+      background: linear-gradient(135deg, rgba(120,155,232,0.22) 0%, rgba(255,255,255,0.88) 100%);
+      color: #1A2F5E;
+      border-color: rgba(120,155,232,0.28);
+    }
+    html.dark .black-pill-card.is-accent-blue {
+      background: linear-gradient(135deg, rgba(120,155,232,0.24) 0%, rgba(24,28,38,0.88) 100%);
+      color: #E3ECFD;
+    }
+    .black-pill-card.is-accent-coral {
+      background: linear-gradient(135deg, rgba(220,100,93,0.18) 0%, rgba(255,255,255,0.88) 100%);
+      color: #6B2420;
+      border-color: rgba(220,100,93,0.25);
+    }
+    html.dark .black-pill-card.is-accent-coral {
+      background: linear-gradient(135deg, rgba(220,100,93,0.24) 0%, rgba(24,28,38,0.88) 100%);
+      color: #FDE4E2;
+    }
+
     .pill-dock {
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-strong);
-      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 32px -8px rgba(72, 92, 130, 0.25);
     }
     .mob-pill-btn { color: var(--ink-2); border-radius: 9999px; transition: background-color .15s, color .15s; }
+    .mob-pill-btn.is-active { background: #2B3242; color: #FFFFFF; font-weight: 700; }
+    html.dark .mob-pill-btn.is-active { background: #FFFFFF; color: #2B3242; }
 
-    .mf-sidebar { background: var(--surface); border-right: 1px solid var(--border); }
-    .mf-side-btn { color: var(--ink-3); border-radius: 12px; transition: background-color .15s, color .15s; }
-    .mf-side-btn:hover { background: var(--surface-alt); color: var(--ink); }
-    .mf-side-btn.is-active { background: var(--accent-soft); color: var(--accent); }
-    .mf-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
-    .mf-btn-blue { background: var(--accent); color: #FFFFFF; transition: opacity .15s, transform .12s; }
-    .mf-btn-blue:hover { opacity: .9; }
+    .mf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+    .mf-btn-blue { background: #2B3242; color: #FFFFFF; transition: opacity .15s, transform .12s; }
+    html.dark .mf-btn-blue { background: #FFFFFF; color: #2B3242; }
+    .mf-btn-blue:hover { opacity: .88; }
     .mf-btn-blue:active { transform: scale(.96); }
-    .mf-timeline-line { position: absolute; left: 9px; top: 20px; bottom: 20px; width: 2px; background: var(--border); }
-    .mob-pill-btn.is-active { background: var(--ink); color: var(--bg); font-weight: 700; }
 
-    .field { background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); transition: border-color .15s; }
-    .field:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+    .field {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    html.dark .field { background: rgba(24, 28, 38, 0.85); }
+    .field:focus {
+      outline: none;
+      border-color: #7C97C9;
+      box-shadow: 0 0 0 3px rgba(124, 151, 201, 0.15);
+    }
     .field::placeholder { color: var(--ink-3); }
 
     .cal-tile { background: var(--surface); border: 1px solid var(--border); transition: border-color .14s, background-color .14s; }
     .cal-tile:hover { border-color: var(--border-strong); }
-    .cal-tile.is-selected { border-color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--ink); background: var(--surface-alt) !important; }
-    .cal-tile.has-ganho { background: var(--sage-soft); border-color: transparent; }
+    .cal-tile.is-selected { border-color: #2B3242 !important; box-shadow: inset 0 0 0 1px #2B3242; background: var(--surface-alt) !important; }
+    html.dark .cal-tile.is-selected { border-color: #FFFFFF !important; box-shadow: inset 0 0 0 1px #FFFFFF; }
+    .cal-tile.has-ganho { background: var(--blue-soft-bg); border-color: transparent; }
     .cal-tile.has-pending { background: var(--terra-soft); border-color: transparent; }
     .cal-tile.has-paid { background: var(--coral-soft); border-color: transparent; }
-    .cal-tile.has-both { background: linear-gradient(135deg, var(--sage-soft) 0%, var(--terra-soft) 100%); border-color: transparent; }
+    .cal-tile.has-both { background: linear-gradient(135deg, var(--blue-soft-bg) 0%, var(--coral-soft) 100%); border-color: transparent; }
 
     .ledger-row { border-bottom: 1px solid var(--border); transition: background-color .12s; }
     .ledger-row:last-child { border-bottom: none; }
-    .ledger-row:hover { background: var(--surface-alt); }
+    .ledger-row:hover { background: rgba(124, 151, 201, 0.06); }
 
-    .popover { background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 14px 34px -8px rgba(0,0,0,.22); }
-    .backdrop { background: rgba(16,16,15,.58); backdrop-filter: blur(4px); }
+    .popover {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 48px -12px rgba(72,92,130,.28);
+    }
+    .backdrop { background: rgba(17,18,22,.42); backdrop-filter: blur(6px); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -193,22 +391,55 @@
       animation: coinFall var(--dur, 2.2s) cubic-bezier(.25,.6,.35,1) var(--delay, 0s) forwards;
     }
 
-    /* === MOBILE APP POLISH (DESKTOP UNCHANGED) === */
+    /* === MOBILE APP POLISH (FULL CONFIG) === */
     @media (max-width: 767.98px) {
+      html {
+        overflow-y: auto;
+        scrollbar-gutter: auto;
+      }
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #mobAppShell {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
+      }
+      #mobAppDock {
+        display: flex !important;
+      }
       .mob-app-bar {
-        background: color-mix(in srgb, var(--surface) 96%, transparent);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: rgba(244, 246, 250, 0.88);
+        background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         border-bottom: 1px solid var(--border);
+        padding-top: max(10px, env(safe-area-inset-top));
+      }
+      html.dark .mob-app-bar {
+        background: rgba(20, 24, 33, 0.88);
+        background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
       }
       .mob-hero-card {
-        background: linear-gradient(135deg, var(--accent) 0%, #004E96 100%);
-        color: #FFFFFF;
-        border-radius: 20px;
-        box-shadow: 0 10px 26px -12px rgba(0, 103, 192, 0.45);
+        background: linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(226,236,252,0.92) 100%);
+        color: #2C3344;
+        border: 1px solid rgba(255,255,255,0.95);
+        border-radius: 24px;
+        box-shadow: 0 12px 28px -12px rgba(72, 92, 130, 0.25);
+      }
+      html.dark .mob-hero-card {
+        background: linear-gradient(145deg, #1A2030 0%, #141926 100%);
+        color: #F5F7FA;
+        border-color: rgba(255,255,255,0.08);
       }
       .mob-hero-card.is-neg {
-        background: linear-gradient(135deg, var(--coral) 0%, #991B1B 100%);
+        background: linear-gradient(145deg, #FEF0EF 0%, #FBD9D7 100%);
       }
       .mob-section-title {
         font-size: 0.72rem;
@@ -219,27 +450,27 @@
       }
       .mob-entry-card {
         background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.85);
+        border-radius: 18px;
         padding: 12px 14px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        box-shadow: var(--shadow-soft);
       }
+      html.dark .mob-entry-card { border-color: rgba(255,255,255,0.08); }
       .mob-entry-card:active {
         transform: scale(0.99);
         background: var(--surface-alt);
       }
       .mob-sheet-drawer {
-        background: var(--surface);
+        background: var(--surface-solid);
         border-top: 1px solid var(--border-strong);
-        border-radius: 24px 24px 0 0;
-        box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.28);
+        border-radius: 26px 26px 0 0;
+        box-shadow: 0 -12px 36px rgba(72, 92, 130, 0.25);
       }
-      /* Keep desktop top bar strictly desktop */
       header .hidden.md\:flex, header [class*="md:flex"] { display: none !important; }
-      /* Clean mobile container spacing above floating dock */
       main.container-fluid {
         padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
       }
@@ -248,302 +479,462 @@
       .mob-only-shell, .mob-sheet-backdrop, .mob-pill-dock-wrap { display: none !important; }
     }
 
+    /* Drag & Drop Sidebar Reorder (Pointer Events) */
+    #sortableSidebarNav {
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #sortableSidebarNav .dash-nav-btn {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      position: relative;
+    }
+    #sortableSidebarNav .dash-nav-btn * {
+      pointer-events: none;
+    }
+    #sortableSidebarNav .dash-nav-btn.is-dragging {
+      cursor: grabbing;
+      opacity: 0.92;
+      z-index: 40;
+      box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.28), 0 0 0 1.5px rgba(120, 155, 232, 0.65);
+      transform: scale(1.02);
+      transition: box-shadow .12s ease, transform .12s ease;
+    }
+    .drag-handle { cursor: grab; opacity: 0; transition: opacity .15s ease; }
+    .dash-nav-btn:hover .drag-handle { opacity: 0.45; }
+    .dash-nav-btn.is-dragging .drag-handle { opacity: 0.85; cursor: grabbing; }
+
+    /* Refined Sidebar Icon Badges */
+    .nav-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: rgba(124, 151, 201, 0.08);
+      color: var(--ink-2);
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .nav-icon-badge svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 1.85;
+    }
+    .dash-nav-btn:hover .nav-icon-badge {
+      background: rgba(124, 151, 201, 0.15);
+      color: var(--ink);
+    }
+    .dash-nav-btn.is-active .nav-icon-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+    html.dark .dash-nav-btn.is-active .nav-icon-badge {
+      background: rgba(13, 13, 15, 0.12);
+      color: #2B3242;
+    }
+    /* Subtle category tints for inactive icons */
+    .nav-icon-badge.tint-blue { background: rgba(124, 151, 201, 0.11); color: #6482B8; }
+    .nav-icon-badge.tint-teal { background: rgba(52, 178, 123, 0.13); color: #4B9978; }
+    .nav-icon-badge.tint-coral { background: rgba(208, 130, 127, 0.10); color: #B56B68; }
+    .nav-icon-badge.tint-amber { background: rgba(224, 154, 62, 0.14); color: #BA8C4E; }
+    .nav-icon-badge.tint-violet { background: rgba(139, 124, 232, 0.14); color: #7C71BA; }
+    .nav-icon-badge.tint-slate { background: rgba(100, 116, 139, 0.13); color: #4B5B70; }
+    .nav-icon-badge.tint-indigo { background: rgba(99, 102, 241, 0.13); color: #6B70B8; }
+    html.dark .nav-icon-badge.tint-blue { background: rgba(143, 174, 240, 0.18); color: #9BB8F5; }
+    html.dark .nav-icon-badge.tint-teal { background: rgba(74, 214, 154, 0.16); color: #6EE0AE; }
+    html.dark .nav-icon-badge.tint-coral { background: rgba(238, 126, 119, 0.16); color: #F59993; }
+    html.dark .nav-icon-badge.tint-amber { background: rgba(242, 180, 92, 0.16); color: #F4C37A; }
+    html.dark .nav-icon-badge.tint-violet { background: rgba(169, 156, 247, 0.16); color: #BEB3FA; }
+    html.dark .nav-icon-badge.tint-slate { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; }
+    html.dark .nav-icon-badge.tint-indigo { background: rgba(129, 140, 248, 0.16); color: #A5B4FC; }
+
+    /* === ZERO LAYOUT SHIFT (STABLE RESIZING & NAVIGATION) === */
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+    .dash-sidebar {
+      width: 218px !important;
+      min-width: 218px !important;
+      max-width: 218px !important;
+      flex: 0 0 218px !important;
+    }
+    .dash-nav-btn {
+      min-height: 42px;
+      font-weight: 600 !important;
+      border: 1px solid transparent;
+    }
+    .dash-nav-btn.is-active {
+      font-weight: 600 !important;
+    }
+    .filter-pill, .sort-pill, .year-pill {
+      font-weight: 600 !important;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .filter-pill.btn-ghost, .sort-pill.btn-ghost {
+      border-color: var(--border-strong);
+    }
+    #dashGreetingTitle {
+      min-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #monthLabel {
+      display: inline-block;
+      min-width: 58px;
+      text-align: center;
+    }
+    main.container-fluid {
+      width: 100%;
+      min-width: 0;
+      min-height: calc(100vh - 110px);
+    }
+    .ledger-row {
+      min-height: 58px;
+    }
+    /* Keep card grids strictly symmetrical & prevent content from stretching columns */
+    #entriesGrid > *,
+    #kpiSummarySection > *,
+    #cardsGrid > *,
+    #loansGrid > *,
+    #catsGastosGrid > *,
+    #catsGanhosGrid > * {
+      min-width: 0;
+    }
+    /* Remove micro-bounces that shift neighboring elements visually on click */
+    .btn-primary:active, .mf-btn-blue:active { transform: none; opacity: 0.85; }
+    .hero-mini-tile:hover, .black-pill-card:hover, .circle-icon-btn:hover { transform: none; }
+    /* Smooth subtle fade without vertical jump on tab switch */
+    @keyframes enter { from { opacity: 0.6; } to { opacity: 1; } }
   </style>
 </head>
 <body class="antialiased">
 
-  <!-- STICKY TOP HEADER & DESKTOP PILL MENU -->
-  <header class="hidden md:block sticky top-0 z-30 topbar w-full">
-    <div class="container-fluid relative">
-      <!-- Desktop Top Bar: clean right-aligned pill month switcher + blue (+) + (...) + alerts + eye + theme -->
-      <div class="hidden md:flex h-14 items-center justify-between gap-3">
-        <div class="flex items-center gap-2 min-w-0">
-          <button id="editSaldoAntHeaderBtn" type="button" title="Editar saldo inicial (CONTAS)"
-            class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full btn-ghost text-xs font-semibold whitespace-nowrap shrink-0">
-            <span id="saldoAntHeaderLabel" class="txt-3 uppercase text-[10px]">CONTAS</span>
-            <span id="saldoAntHeaderVal" class="mono font-bold txt">R$ 0,00</span>
-          </button>
+  <!-- SHARED POPOVERS (Accessible from both Desktop & Mobile) -->
+  <div id="alertsPopover" class="hidden fixed inset-x-3 top-[60px] md:inset-x-auto md:right-7 md:top-[76px] md:w-80 rounded-2xl popover p-3.5 z-50 anim">
+    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b bdr">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="alertsHeaderDot" class="h-2.5 w-2.5 rounded-full shrink-0" style="background:var(--ink-3)"></span>
+        <p id="alertsHeaderTitle" class="text-xs font-bold txt truncate">Notificações</p>
+      </div>
+      <span id="alertsHeaderSub" class="text-[11px] mono txt-3 shrink-0"></span>
+    </div>
+    <div id="alertsList" class="space-y-1.5 max-h-64 overflow-y-auto no-scrollbar"></div>
+    <div id="alertsFooter" class="hidden flex items-center justify-end gap-2 pt-2.5 mt-2.5 border-t bdr">
+      <button id="payOverdueBtn" type="button" class="w-full rounded-xl px-3 py-2 text-xs font-bold text-white" style="background:#262C3B">Pagar vencidos</button>
+    </div>
+  </div>
+  <div id="topOptionsMenu" class="hidden fixed right-3 top-[60px] md:left-[252px] md:right-auto md:bottom-6 md:top-auto w-56 rounded-2xl popover p-2 z-50 anim">
+    <div class="grid grid-cols-3 gap-1 px-1 py-1">
+      <button id="exportJsonBtn" type="button" class="btn-ghost rounded-lg py-1.5 text-[11px] font-bold">JSON</button>
+      <button id="exportCsvBtn" type="button" class="btn-ghost rounded-lg py-1.5 text-[11px] font-bold">CSV</button>
+      <label class="btn-ghost rounded-lg py-1.5 text-[11px] font-bold text-center cursor-pointer">
+        IMP<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+      </label>
+    </div>
+    <div class="my-1.5 border-t bdr"></div>
+    <button id="openCloudModalBtn" type="button" class="w-full text-left rounded-xl px-3 py-2 text-xs font-semibold txt hover:bg-[var(--surface-alt)] inline-flex items-center gap-2"><i data-lucide="cloud" class="h-3.5 w-3.5 txt-2"></i><span id="cloudMenuLabel">Nuvem: Local</span></button>
+    <button id="installAppBtn" type="button" class="w-full text-left rounded-xl px-3 py-2 text-xs font-semibold txt hover:bg-[var(--surface-alt)] inline-flex items-center gap-2"><i data-lucide="smartphone" class="h-3.5 w-3.5 txt-2"></i><span>Instalar no celular</span></button>
+    <button id="resetDataBtn" type="button" class="w-full text-left rounded-xl px-3 py-2 text-xs font-semibold txt-coral hover:bg-[var(--surface-alt)] inline-flex items-center gap-2"><i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i><span>Restaurar planilha</span></button>
+  </div>
 
-          <!-- Month Pill -->
-          <div class="flex panel-alt rounded-full p-0.5 items-center gap-1 shrink-0 min-w-[168px] justify-between">
-            <button id="prevMonthBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2 hover:txt" title="Mês anterior">
+  <!-- HIDDEN MOBILE HEADER PROXIES (for legacy delegated IDs) -->
+  <div class="hidden" aria-hidden="true">
+    <button id="editSaldoAntMobTab" type="button"></button>
+    <button id="prevMonthBtnMob" type="button"></button>
+    <button id="monthPickerBtnMob" type="button"><span id="monthLabelMob"></span></button>
+    <button id="nextMonthBtnMob" type="button"></button>
+    <button id="mobAlertsProxyBtn" type="button"><span id="alertsBadgeMob"></span></button>
+    <button id="mobPrivacyProxyBtn" type="button"></button>
+    <button id="mobThemeProxyBtn" type="button"></button>
+    <button id="mobOptionsProxyBtn" type="button"></button>
+    <button id="mobNewProxyBtn" type="button"></button>
+  </div>
+
+  <!-- DESKTOP SHELL: LEFT FLOATING WHITE SIDEBAR + RIGHT BENTO WORKSPACE -->
+  <div class="hidden md:flex min-h-screen w-full p-3.5 lg:p-5 gap-4 lg:gap-6 items-start max-w-[1680px] mx-auto">
+
+    <!-- LEFT SIDEBAR (Matches Growth reference) -->
+    <aside class="dash-sidebar sticky top-4 w-[218px] shrink-0 h-[calc(100vh-32px)] lg:h-[calc(100vh-40px)] flex flex-col justify-between p-4 lg:p-5 overflow-y-auto no-scrollbar">
+      <div class="space-y-6">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#353D50] to-[#262C3B] text-white shadow-md dark:from-white dark:to-[#E2E8F0] dark:text-[#262C3B]">
+            <i data-lucide="wallet-cards" class="h-[18px] w-[18px]" stroke-width="1.9"></i>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight txt">Trocado</span>
+        </div>
+
+        <!-- Draggable Sortable Nav -->
+        <div>
+          <nav id="sortableSidebarNav" aria-label="Menu principal" class="space-y-1">
+            <button type="button" data-tab="lancamentos" class="nav-tab dash-nav-btn is-active group" title="Dashboard">
+              <span class="nav-icon-badge tint-blue"><i data-lucide="layout-dashboard"></i></span>
+              <span class="flex-1 truncate">Dashboard</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+            <button type="button" data-tab="agenda" class="nav-tab dash-nav-btn group" title="Agenda">
+              <span class="nav-icon-badge tint-teal"><i data-lucide="calendar-range"></i></span>
+              <span class="flex-1 truncate">Agenda</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+            <button type="button" data-tab="cartoes" class="nav-tab dash-nav-btn group" title="Cartões">
+              <span class="nav-icon-badge tint-coral"><i data-lucide="credit-card"></i></span>
+              <span class="flex-1 truncate">Cartões</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+            <button type="button" data-tab="emprestimos" class="nav-tab dash-nav-btn group" title="Empréstimos">
+              <span class="nav-icon-badge tint-amber"><i data-lucide="landmark"></i></span>
+              <span class="flex-1 truncate">Empréstimos</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+            <button type="button" data-tab="categorias" class="nav-tab dash-nav-btn group" title="Categorias">
+              <span class="nav-icon-badge tint-violet"><i data-lucide="sliders-horizontal"></i></span>
+              <span class="flex-1 truncate">Categorias</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+            <button type="button" data-tab="resumo" class="nav-tab dash-nav-btn group" title="Resumo">
+              <span class="nav-icon-badge tint-slate"><i data-lucide="file-spreadsheet"></i></span>
+              <span class="flex-1 truncate">Resumo</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+            <button type="button" data-tab="graficos" class="nav-tab dash-nav-btn group" title="Gráficos">
+              <span class="nav-icon-badge tint-indigo"><i data-lucide="bar-chart-3"></i></span>
+              <span class="flex-1 truncate">Gráficos</span>
+              <i data-lucide="grip-vertical" class="h-3.5 w-3.5 shrink-0 drag-handle"></i>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Hidden proxy to preserve legacy DOM refs without showing CONTAS in sidebar -->
+        <button id="editSaldoAntHeaderBtn" type="button" class="hidden" aria-hidden="true">
+          <span id="saldoAntHeaderLabel">CONTAS</span>
+          <span id="saldoAntHeaderVal">R$ 0,00</span>
+        </button>
+      </div>
+
+      <!-- Bottom Pinned Settings -->
+      <div class="pt-4 border-t bdr">
+        <button id="topOptionsBtn" type="button" title="Configurações e opções" class="dash-nav-btn">
+          <span class="nav-icon-badge tint-slate"><i data-lucide="settings-2"></i></span><span>Configurações</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col gap-5 pb-10">
+
+      <!-- Clean Topbar (matches "Hi, User! | + Create | search | bell | avatar") -->
+      <header class="flex items-center justify-between gap-4 pt-1 px-1 min-h-[48px] h-[48px] shrink-0">
+        <div class="flex items-center gap-4 min-w-0">
+          <h1 id="dashGreetingTitle" class="text-2xl lg:text-[26px] font-extrabold tracking-tight txt truncate">Olá, Finanças!</h1>
+
+          <!-- Month Pill Switcher -->
+          <div class="inline-flex items-center gap-0.5 rounded-full bg-white/75 dark:bg-white/10 backdrop-blur border bdr p-1 shadow-sm shrink-0">
+            <button id="prevMonthBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2 hover:txt hover:bg-[var(--surface)] transition" title="Mês anterior">
               <i data-lucide="chevron-left" class="h-4 w-4"></i>
             </button>
             <button id="monthPickerBtn" type="button" class="h-7 px-3 rounded-full text-xs font-bold mono txt hover:bg-[var(--surface)] inline-flex items-center gap-1 whitespace-nowrap">
               <span id="monthLabel">DEZ 26</span>
               <i data-lucide="chevron-down" class="h-3 w-3 txt-3"></i>
             </button>
-            <button id="nextMonthBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2 hover:txt" title="Próximo mês">
+            <button id="nextMonthBtn" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2 hover:txt hover:bg-[var(--surface)] transition" title="Próximo mês">
               <i data-lucide="chevron-right" class="h-4 w-4"></i>
             </button>
           </div>
         </div>
 
-        <!-- Menu fixo em pílula no topo (desktop) -->
-        <nav aria-label="Menu principal" class="hidden lg:flex panel-alt rounded-full p-1 items-center gap-0.5 shrink-0">
-          <button type="button" data-tab="lancamentos" class="nav-tab is-active h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Lançamentos">
-            <i data-lucide="layout-grid" class="h-3.5 w-3.5 shrink-0"></i><span>Início</span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="newEntryBtn" type="button" title="Novo lançamento" class="h-10 px-5 rounded-full btn-primary text-xs font-bold inline-flex items-center gap-1.5 shadow-md whitespace-nowrap">
+            <i data-lucide="plus" class="h-4 w-4"></i><span>Novo lançamento</span>
           </button>
-          <button type="button" data-tab="agenda" class="nav-tab h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Agenda">
-            <i data-lucide="calendar-days" class="h-3.5 w-3.5 shrink-0"></i><span>Agenda</span>
-          </button>
-          <button type="button" data-tab="cartoes" class="nav-tab h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Cartões">
-            <i data-lucide="credit-card" class="h-3.5 w-3.5 shrink-0"></i><span>Cartões</span>
-          </button>
-          <button type="button" data-tab="emprestimos" class="nav-tab h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Empréstimos">
-            <i data-lucide="landmark" class="h-3.5 w-3.5 shrink-0"></i><span>Empréstimos</span>
-          </button>
-          <button type="button" data-tab="categorias" class="nav-tab h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Categorias e metas">
-            <i data-lucide="tags" class="h-3.5 w-3.5 shrink-0"></i><span>Categorias</span>
-          </button>
-          <button type="button" data-tab="resumo" class="nav-tab h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Resumo mensal">
-            <i data-lucide="table-2" class="h-3.5 w-3.5 shrink-0"></i><span>Resumo</span>
-          </button>
-          <button type="button" data-tab="graficos" class="nav-tab h-7 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap" title="Gráficos">
-            <i data-lucide="bar-chart-3" class="h-3.5 w-3.5 shrink-0"></i><span>Gráficos</span>
-          </button>
-        </nav>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="newEntryBtn" type="button" title="Novo lançamento" class="flex h-9 w-9 items-center justify-center rounded-full mf-btn-blue shadow-sm">
-            <i data-lucide="plus" class="h-4 w-4"></i>
-          </button>
-          <button id="topOptionsBtn" type="button" title="Opções" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
-            <i data-lucide="more-horizontal" class="h-4 w-4"></i>
-          </button>
-          <button id="alertsBtn" type="button" title="Alertas de vencimento"
-            class="relative flex h-8 w-8 items-center justify-center rounded-full btn-ghost transition">
-            <i data-lucide="bell" class="h-4 w-4"></i>
-            <span id="alertsBadge" class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center leading-none">0</span>
-          </button>
-          <button id="privacyToggleBtn" type="button" title="Ocultar ou mostrar valores" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
+          <button id="privacyToggleBtn" type="button" title="Ocultar ou mostrar valores" class="circle-icon-btn">
             <i data-lucide="eye" class="h-4 w-4"></i>
           </button>
-          <button id="themeToggleBtn" type="button" title="Alternar tema" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
+          <button id="alertsBtn" type="button" title="Alertas de vencimento" class="circle-icon-btn relative">
+            <i data-lucide="bell" class="h-4 w-4"></i>
+            <span id="alertsBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center leading-none">0</span>
+          </button>
+          <button id="themeToggleBtn" type="button" title="Alternar tema" class="circle-icon-btn">
             <i data-lucide="moon" class="h-4 w-4"></i>
           </button>
         </div>
-      </div>
+      </header>
 
-      <!-- Mobile Top Row: Conta balance above + Month pill & circular icons -->
-      <div class="md:hidden pt-2 flex justify-center">
-        <button id="editSaldoAntMobTab" type="button" class="h-7 px-3.5 rounded-full btn-ghost text-[11px] font-bold mono txt-sage whitespace-nowrap">CONTAS: R$ 0,00</button>
-      </div>
-      <div class="md:hidden py-2 flex items-center justify-between gap-2">
-        <div class="panel-alt rounded-full p-0.5 flex items-center gap-0.5 shrink-0">
-          <button id="prevMonthBtnMob" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2 hover:txt" title="Mês anterior">
-            <i data-lucide="chevron-left" class="h-4 w-4"></i>
-          </button>
-          <button id="monthPickerBtnMob" type="button" class="h-7 px-2 rounded-full text-xs font-bold mono txt inline-flex items-center gap-0.5 whitespace-nowrap">
-            <span id="monthLabelMob">DEZ 26</span>
-            <i data-lucide="chevron-down" class="h-3 w-3 txt-3"></i>
-          </button>
-          <button id="nextMonthBtnMob" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2 hover:txt" title="Próximo mês">
-            <i data-lucide="chevron-right" class="h-4 w-4"></i>
-          </button>
-        </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button id="mobAlertsProxyBtn" type="button" title="Alertas" class="relative flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
-            <i data-lucide="bell" class="h-4 w-4"></i>
-            <span id="alertsBadgeMob" class="hidden absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-extrabold text-white flex items-center justify-center leading-none">0</span>
-          </button>
-          <button id="mobPrivacyProxyBtn" type="button" title="Ocultar valores" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
-            <i data-lucide="eye" class="h-4 w-4"></i>
-          </button>
-          <button id="mobThemeProxyBtn" type="button" title="Alternar tema" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
-            <i data-lucide="moon" class="h-4 w-4"></i>
-          </button>
-          <button id="mobOptionsProxyBtn" type="button" title="Opções" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost">
-            <i data-lucide="more-horizontal" class="h-4 w-4"></i>
-          </button>
-          <button id="mobNewProxyBtn" type="button" title="Novo lançamento" class="flex h-8 w-8 items-center justify-center rounded-full mf-btn-blue">
-            <i data-lucide="plus" class="h-4 w-4"></i>
-          </button>
-        </div>
-      </div>
+      <!-- MAIN CONTENT AREA -->
+      <main class="container-fluid w-full min-w-0 space-y-5">
 
-      <!-- Shared Popovers -->
-      <div id="alertsPopover" class="hidden fixed inset-x-3 top-[60px] md:inset-x-auto md:right-6 md:top-[58px] md:w-80 rounded-2xl popover p-3 z-50 anim">
-        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b bdr">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="alertsHeaderDot" class="h-2.5 w-2.5 rounded-full shrink-0" style="background:var(--ink-3)"></span>
-            <p id="alertsHeaderTitle" class="text-xs font-bold txt truncate">Notificações</p>
-          </div>
-          <span id="alertsHeaderSub" class="text-[11px] mono txt-3 shrink-0"></span>
-        </div>
-        <div id="alertsList" class="space-y-1.5 max-h-64 overflow-y-auto no-scrollbar"></div>
-        <div id="alertsFooter" class="hidden flex items-center justify-end gap-2 pt-2.5 mt-2.5 border-t bdr">
-          <button id="payOverdueBtn" type="button" class="w-full rounded-lg px-2.5 py-2 text-xs font-bold text-white" style="background:#DC2626">Pagar vencidos</button>
-        </div>
-      </div>
-      <div id="topOptionsMenu" class="hidden fixed right-3 top-[58px] md:right-6 md:top-[58px] w-52 sm:w-56 rounded-2xl popover p-1.5 z-50 anim">
-        <div class="grid grid-cols-3 gap-1 px-1 py-1">
-          <button id="exportJsonBtn" type="button" class="btn-ghost rounded-lg py-1.5 text-[11px] font-semibold">JSON</button>
-          <button id="exportCsvBtn" type="button" class="btn-ghost rounded-lg py-1.5 text-[11px] font-semibold">CSV</button>
-          <label class="btn-ghost rounded-lg py-1.5 text-[11px] font-semibold text-center cursor-pointer">
-            IMP<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-        </div>
-        <div class="my-1 border-t bdr"></div>
-        <button id="openCloudModalBtn" type="button" class="w-full text-left rounded-lg px-3 py-2 text-xs font-semibold txt hover:bg-[var(--surface-alt)] inline-flex items-center gap-2"><i data-lucide="cloud" class="h-3.5 w-3.5 txt-sage"></i><span id="cloudMenuLabel">Nuvem: Local</span></button>
-        <button id="installAppBtn" type="button" class="w-full text-left rounded-lg px-3 py-2 text-xs font-semibold txt-sage hover:bg-[var(--surface-alt)] inline-flex items-center gap-2"><i data-lucide="smartphone" class="h-3.5 w-3.5"></i><span>Instalar no celular</span></button>
-        <button id="resetDataBtn" type="button" class="w-full text-left rounded-lg px-3 py-2 text-xs font-semibold txt-coral hover:bg-[var(--surface-alt)]">Restaurar planilha</button>
-      </div>
-    </div>
-  </header>
+        <!-- TOP BENTO ROW (VISIBLE ON DASHBOARD/INÍCIO) -->
+        <section id="kpiSummarySection" aria-label="Resumo do mês" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch w-full min-w-0">
 
-  <!-- MOBILE FIXED FLOATING PILL MENU -->
-  <nav aria-label="Menu fixo mobile" class="hidden" style="bottom: max(12px, env(safe-area-inset-bottom));">
-    <button type="button" data-mob-tab="lancamentos" class="mob-pill-btn is-active flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Lançamentos">
-      <i data-lucide="wallet" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Início</span>
-    </button>
-    <button type="button" data-mob-tab="agenda" class="mob-pill-btn flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Agenda">
-      <i data-lucide="calendar" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Agenda</span>
-    </button>
-    <button type="button" data-mob-tab="cartoes" class="mob-pill-btn flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Cartões">
-      <i data-lucide="credit-card" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Cartões</span>
-    </button>
-    <button type="button" data-mob-tab="emprestimos" class="mob-pill-btn flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Empréstimos">
-      <i data-lucide="landmark" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Empr.</span>
-    </button>
-    <button type="button" data-mob-tab="categorias" class="mob-pill-btn flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Categorias">
-      <i data-lucide="tags" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Categ.</span>
-    </button>
-    <button type="button" data-mob-tab="resumo" class="mob-pill-btn flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Resumo">
-      <i data-lucide="table-2" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Resumo</span>
-    </button>
-    <button type="button" data-mob-tab="graficos" class="mob-pill-btn flex-1 py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 min-w-0" title="Gráficos">
-      <i data-lucide="bar-chart-3" class="h-4 w-4 shrink-0"></i>
-      <span class="text-[9.5px] leading-none truncate w-full text-center">Gráf.</span>
-    </button>
-  </nav>
-
-  <!-- MAIN WORKSPACE -->
-  <div class="hidden md:block w-full min-w-0 overflow-x-hidden"><main class="container-fluid py-4 sm:py-5 lg:py-6 pb-24 md:pb-10 space-y-4 sm:space-y-5">
-
-    <!-- 3 KPIs (ESTILO NOVO LAYOUT, APENAS OS DADOS ORIGINAIS) -->
-    <section id="kpiSummarySection" aria-label="Resumo do mês" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch w-full min-w-0">
-      <button id="kpiGanhosCard" type="button" class="mf-card p-3.5 sm:p-4 lg:p-5 text-left flex items-center gap-3.5 hover:border-[var(--border-strong)] transition w-full min-w-0">
-        <span class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full text-white" style="background:var(--sage)">
-          <i data-lucide="plus" class="h-5 w-5"></i>
-        </span>
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider txt-3 truncate">Ganhos</span>
-            <span id="kpiGanhosTotal" class="mono text-[11px] txt-3 truncate">Total: R$ 0,00</span>
-          </div>
-          <p id="kpiAReceber" class="mono text-lg sm:text-xl lg:text-2xl font-bold txt-sage truncate mt-0.5 leading-tight">R$ 0,00</p>
-          <p class="text-[11px] txt-3 mt-0.5">Falta receber</p>
-          <div class="w-full h-1 rounded-full overflow-hidden mt-2" style="background:var(--sage-soft)">
-            <div id="kpiGanhosBar" class="h-full transition-all duration-500" style="background:var(--sage);width:0%"></div>
-          </div>
-        </div>
-      </button>
-
-      <button id="kpiGastosCard" type="button" class="mf-card p-3.5 sm:p-4 lg:p-5 text-left flex items-center gap-3.5 hover:border-[var(--border-strong)] transition w-full min-w-0">
-        <span class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full text-white" style="background:var(--coral)">
-          <i data-lucide="minus" class="h-5 w-5"></i>
-        </span>
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider txt-3 truncate">Gastos</span>
-            <span id="kpiGastosTotal" class="mono text-[11px] txt-3 truncate">Total: R$ 0,00</span>
-          </div>
-          <p id="kpiAPagar" class="mono text-lg sm:text-xl lg:text-2xl font-bold txt-coral truncate mt-0.5 leading-tight">R$ 0,00</p>
-          <p class="text-[11px] txt-3 mt-0.5">Falta pagar</p>
-          <div class="w-full h-1 rounded-full overflow-hidden mt-2" style="background:var(--coral-soft)">
-            <div id="kpiGastosBar" class="h-full transition-all duration-500" style="background:var(--coral);width:0%"></div>
-          </div>
-        </div>
-      </button>
-
-      <div id="kpiSaldoCard" class="hero-kpi rounded-2xl p-3.5 sm:p-4 lg:p-5 flex items-center gap-3.5 w-full min-w-0">
-        <span class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-white/20 text-white">
-          <i data-lucide="landmark" class="h-5 w-5"></i>
-        </span>
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider opacity-85 truncate">Saldo do mês</span>
-            <span id="kpiSaldoTag" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-white/20 shrink-0">Positivo</span>
-          </div>
-          <p id="kpiSaldo" class="mono text-lg sm:text-xl lg:text-2xl font-extrabold truncate mt-0.5 leading-tight">R$ 0,00</p>
-          <p id="kpiSaldoFinal" class="mono text-[11px] opacity-85 truncate mt-0.5">Inicial: R$ 0,00</p>
-          <span id="kpiSaldoSub" class="hidden"></span>
-          <div class="w-full h-1 rounded-full bg-white/20 overflow-hidden mt-2">
-            <div id="kpiSaldoRatioBar" class="h-full bg-white/90 transition-all duration-500" style="width:60%"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 1: LANÇAMENTOS DO MÊS (TELA INICIAL) -->
-    <section id="panel-lancamentos" class="space-y-5 anim">
-
-      <!-- Lançamentos Ledger -->
-      <div class="space-y-3 pt-1">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <h2 class="text-base font-bold tracking-tight txt">Lançamentos do mês</h2>
-          <input id="searchInput" type="search" placeholder="Buscar lançamento ou categoria..." class="w-full sm:w-72 rounded-lg field px-3.5 py-2 text-xs sm:text-sm" />
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" data-filter="todos" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold btn-primary">Todos</button>
-            <button type="button" data-filter="ganhos" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Ganhos</button>
-            <button type="button" data-filter="gastos" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Gastos</button>
-            <button type="button" data-filter="pendente" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Pendentes</button>
-            <button type="button" data-filter="pago" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Pagos</button>
-            <button type="button" data-filter="fixo" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Fixos</button>
-            <button type="button" data-filter="parcela" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Parcelas</button>
-            <button type="button" data-filter="unico" class="filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost">Únicos</button>
-          </div>
-          <div class="flex items-center gap-1 panel-alt rounded-lg p-0.5 self-start sm:self-auto shrink-0" aria-label="Ordenar lançamentos">
-            <span class="text-[11px] font-semibold txt-3 px-1.5">Ordenar:</span>
-            <button type="button" data-sort="data" class="sort-pill rounded-md px-2.5 py-1 text-xs font-bold btn-primary">Data ↑</button>
-            <button type="button" data-sort="nome" class="sort-pill rounded-md px-2.5 py-1 text-xs font-medium txt-2">Nome</button>
-            <button type="button" data-sort="valor" class="sort-pill rounded-md px-2.5 py-1 text-xs font-medium txt-2">Valor</button>
-          </div>
-        </div>
-
-        <div id="entriesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-          <div id="ganhosCard" class="panel rounded-xl overflow-hidden flex flex-col">
-            <div class="flex items-center justify-between px-4 py-3 border-b bdr panel-alt">
+          <!-- 1. BLACK HERO CARD (Matches "Over all information") -->
+          <div id="kpiSaldoCard" class="hero-kpi lg:col-span-5 p-5 flex flex-col justify-between gap-4 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold txt">Resumo do mês</span>
               <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full" style="background:var(--sage)"></span>
-                <h3 class="text-xs font-bold uppercase tracking-wider txt">Ganhos</h3>
-                <span id="ganhosCountBadge" class="text-xs txt-3 mono">0</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span id="ganhosSubtotal" class="mono text-xs sm:text-sm font-bold txt-sage">R$ 0,00</span>
-                <button type="button" data-quick-add="ganho" class="flex h-7 w-7 items-center justify-center rounded-md btn-sage text-sm font-bold" title="Adicionar ganho">+</button>
+                <span id="kpiSaldoTag" class="rounded-full px-2.5 py-0.5 text-[10px] font-bold" style="background:var(--blue-soft-bg);color:var(--sage)">Positivo</span>
+                <span id="kpiSaldoSub" class="hidden"></span>
               </div>
             </div>
-            <div id="ganhosList"></div>
-          </div>
 
-          <div id="gastosCard" class="panel rounded-xl overflow-hidden flex flex-col">
-            <div class="flex items-center justify-between px-4 py-3 border-b bdr panel-alt">
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full" style="background:var(--coral)"></span>
-                <h3 class="text-xs font-bold uppercase tracking-wider txt">Gastos</h3>
-                <span id="gastosCountBadge" class="text-xs txt-3 mono">0</span>
+            <!-- Big Numbers Side by Side -->
+            <div class="grid grid-cols-2 gap-2 items-end">
+              <div class="min-w-0">
+                <p id="kpiSaldo" class="mono text-lg xl:text-[22px] font-extrabold hero-main-val leading-tight whitespace-nowrap">R$ 0,00</p>
+                <p class="text-[11px] hero-sub-lbl mt-0.5">Saldo do mês</p>
               </div>
-              <div class="flex items-center gap-2">
-                <span id="gastosSubtotal" class="mono text-xs sm:text-sm font-bold txt-coral">R$ 0,00</span>
-                <button type="button" data-quick-add="gasto" class="flex h-7 w-7 items-center justify-center rounded-md btn-primary text-sm font-bold" title="Adicionar gasto">+</button>
+              <div class="min-w-0 border-l bdr pl-3">
+                <button type="button" onclick="openSaldoModal()" title="Editar saldo inicial (CONTAS)" class="text-left hover:opacity-75 transition"><p id="kpiSaldoFinal" class="mono text-xs xl:text-sm font-bold txt leading-tight whitespace-nowrap">Inicial: R$ 0,00</p></button>
+                <p class="text-[11px] hero-sub-lbl mt-0.5">Saldo inicial</p>
               </div>
             </div>
-            <div id="gastosList"></div>
+
+            <!-- Pill Progress Bar -->
+            <div class="w-full h-2.5 rounded-full hero-track overflow-hidden">
+              <div id="kpiSaldoRatioBar" class="h-full rounded-full hero-fill transition-all duration-500" style="width:60%"></div>
+            </div>
+
+            <!-- 2 Mini Rounded Inner Cards -->
+            <div class="grid grid-cols-2 gap-3">
+              <button id="kpiGanhosCard" type="button" class="hero-mini-tile tone-dark min-w-0" title="Filtrar ganhos">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 border border-white/25"><i data-lucide="arrow-down-left" class="h-4 w-4" stroke-width="2"></i></span>
+                <span id="kpiAReceber" class="mono text-xs xl:text-[13px] font-extrabold leading-tight whitespace-nowrap">R$ 0,00</span>
+                <span class="text-[10px] font-semibold opacity-75 truncate w-full">Falta receber</span>
+                <span id="kpiGanhosTotal" class="hidden"></span>
+                <div class="hidden"><div id="kpiGanhosBar"></div></div>
+              </button>
+
+              <button id="kpiGastosCard" type="button" class="hero-mini-tile tone-mid min-w-0" title="Filtrar pendentes">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#D0827F]/12 border border-[#D0827F]/35"><i data-lucide="clock-3" class="h-4 w-4" stroke-width="2"></i></span>
+                <span id="kpiAPagar" class="mono text-xs xl:text-[13px] font-extrabold leading-tight whitespace-nowrap">R$ 0,00</span>
+                <span class="text-[10px] font-semibold opacity-75 truncate w-full">Falta pagar</span>
+                <span id="kpiGastosTotal" class="hidden"></span>
+                <div class="hidden"><div id="kpiGastosBar"></div></div>
+              </button>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+
+          <!-- 2. CENTER FROSTED GLASS CHART CARD (Matches "Weekly process") -->
+          <div class="panel-glass lg:col-span-4 p-5 flex flex-col justify-between gap-3 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold txt">Fluxo mensal</h2>
+                <div class="flex items-center gap-3.5 mt-1 text-[11px] font-semibold txt-2">
+                  <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:#7C97C9"></span>Ganhos</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full" style="background:#D0827F"></span>Gastos</span>
+                </div>
+              </div>
+              <button type="button" data-tab="graficos" class="h-8 w-8 rounded-full flex items-center justify-center txt-2 hover:txt hover:bg-[var(--surface-alt)] transition" title="Ver gráficos completos">
+                <i data-lucide="pie-chart" class="h-4 w-4"></i>
+              </button>
+            </div>
+            <div class="relative h-[190px] w-full min-w-0">
+              <canvas id="dashMiniTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 3. RIGHT WHITE PROGRESS CARD (Matches "Month Progress") -->
+          <div class="panel lg:col-span-3 p-5 flex flex-col justify-between gap-3 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold txt">Progresso do Mês</h2>
+              <i data-lucide="activity" class="h-4 w-4 txt-2"></i>
+            </div>
+
+            <div class="flex items-baseline gap-1.5">
+              <span id="dashProgressPct" class="mono text-xl font-extrabold txt">0%</span>
+              <span class="text-[11px] txt-3 leading-tight">das contas pagas</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 my-1">
+              <div class="space-y-1.5 text-[11px] font-semibold txt-2 min-w-0">
+                <p class="text-[9.5px] font-extrabold uppercase tracking-wider txt-3">Visão geral</p>
+                <div class="flex items-center gap-1.5 truncate"><span class="h-2 w-2 rounded-full shrink-0" style="background:#7C97C9"></span><span class="truncate">Pagos</span></div>
+                <div class="flex items-center gap-1.5 truncate"><span class="h-2 w-2 rounded-full shrink-0" style="background:#D0827F"></span><span class="truncate">Pendentes</span></div>
+                <div class="flex items-center gap-1.5 truncate"><span class="h-2 w-2 rounded-full shrink-0" style="background:#2C3344"></span><span class="truncate">Recebidos</span></div>
+              </div>
+              <div id="dashRadialRing" class="shrink-0 w-[78px] h-[78px]"></div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" id="dashQuickJsonBtn" title="Exportar backup JSON" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full btn-primary">
+                <i data-lucide="share-2" class="h-3.5 w-3.5"></i>
+              </button>
+              <button type="button" id="dashDownloadCsvBtn" class="flex-1 h-9 rounded-full btn-ghost text-[11px] font-bold px-3 whitespace-nowrap">
+                Baixar Relatório
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- TAB 1: LANÇAMENTOS DO MÊS (TELA INICIAL) -->
+        <section id="panel-lancamentos" class="space-y-5 anim">
+
+          <!-- LANÇAMENTOS DO MÊS (FULL WIDTH) -->
+          <div class="space-y-3.5">
+              <h2 class="text-base font-extrabold tracking-tight txt">Lançamentos do mês</h2>
+
+              <div class="flex flex-wrap xl:flex-nowrap items-center gap-2 w-full">
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0 shrink">
+                  <button type="button" data-filter="todos" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-primary">Todos</button>
+                  <button type="button" data-filter="ganhos" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Ganhos</button>
+                  <button type="button" data-filter="gastos" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Gastos</button>
+                  <button type="button" data-filter="pendente" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Pendentes</button>
+                  <button type="button" data-filter="pago" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Pagos</button>
+                  <button type="button" data-filter="fixo" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Fixos</button>
+                  <button type="button" data-filter="parcela" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Parcelas</button>
+                  <button type="button" data-filter="unico" class="filter-pill shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold btn-ghost">Únicos</button>
+                </div>
+                <input id="searchInput" type="search" placeholder="Buscar..." class="w-40 sm:w-48 lg:w-52 shrink-0 rounded-full field px-3.5 py-1 text-xs" />
+                <div class="flex items-center gap-0.5 panel-alt rounded-full p-0.5 ml-auto shrink-0" aria-label="Ordenar lançamentos">
+                  <span class="text-[10.5px] font-semibold txt-3 px-2 whitespace-nowrap">Ordenar:</span>
+                  <button type="button" data-sort="data" class="sort-pill rounded-full px-2.5 py-1 text-[11px] font-semibold btn-primary min-w-[56px] text-center">Data ↑</button>
+                  <button type="button" data-sort="nome" class="sort-pill rounded-full px-2.5 py-1 text-[11px] font-semibold txt-2 min-w-[56px] text-center">Nome</button>
+                  <button type="button" data-sort="valor" class="sort-pill rounded-full px-2.5 py-1 text-[11px] font-semibold txt-2 min-w-[56px] text-center">Valor</button>
+                </div>
+              </div>
+
+              <div id="entriesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                <div id="ganhosCard" class="panel overflow-hidden flex flex-col">
+                  <div class="flex items-center justify-between px-4 py-3 border-b bdr panel-alt">
+                    <div class="flex items-center gap-2">
+                      <span class="h-2.5 w-2.5 rounded-full" style="background:#7C97C9"></span>
+                      <h3 class="text-xs font-extrabold uppercase tracking-wider txt">Ganhos</h3>
+                      <span id="ganhosCountBadge" class="text-xs txt-3 mono">0</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span id="ganhosSubtotal" class="mono text-xs sm:text-sm font-bold txt-sage">R$ 0,00</span>
+                      <button type="button" data-quick-add="ganho" class="flex h-7 w-7 items-center justify-center rounded-full btn-primary text-sm font-bold" title="Adicionar ganho">+</button>
+                    </div>
+                  </div>
+                  <div id="ganhosList"></div>
+                </div>
+
+                <div id="gastosCard" class="panel overflow-hidden flex flex-col">
+                  <div class="flex items-center justify-between px-4 py-3 border-b bdr panel-alt">
+                    <div class="flex items-center gap-2">
+                      <span class="h-2.5 w-2.5 rounded-full" style="background:#D0827F"></span>
+                      <h3 class="text-xs font-extrabold uppercase tracking-wider txt">Gastos</h3>
+                      <span id="gastosCountBadge" class="text-xs txt-3 mono">0</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span id="gastosSubtotal" class="mono text-xs sm:text-sm font-bold txt-coral">R$ 0,00</span>
+                      <button type="button" data-quick-add="gasto" class="flex h-7 w-7 items-center justify-center rounded-full btn-primary text-sm font-bold" title="Adicionar gasto">+</button>
+                    </div>
+                  </div>
+                  <div id="gastosList"></div>
+                </div>
+              </div>
+          </div>
+
+        </section>
 
     <!-- TAB 2: AGENDA (CALENDÁRIO DEDICADO) -->
     <section id="panel-agenda" class="hidden space-y-4 anim">
@@ -803,8 +1194,10 @@
         <div id="goalsProgressGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3"></div>
       </div>
     </section>
-  </main></div>
 
+      </main>
+    </div>
+  </div>
 
   <!-- DEDICATED MOBILE APP SHELL (ONLY < 768px; DESKTOP UNTOUCHED) -->
   <div id="mobAppShell" class="mob-only-shell md:hidden min-h-screen flex flex-col">
@@ -832,7 +1225,7 @@
         <div class="flex items-center gap-1">
           <button id="mobAlertsBtn2" type="button" class="relative flex h-8 w-8 items-center justify-center rounded-full btn-ghost" title="Alertas">
             <i data-lucide="bell" class="h-4 w-4"></i>
-            <span id="mobAlertsDot2" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-extrabold text-white flex items-center justify-center" style="background:#DC2626">0</span>
+            <span id="mobAlertsDot2" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-extrabold text-white flex items-center justify-center" style="background:#D0827F">0</span>
           </button>
           <button id="mobPrivBtn2" type="button" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost" title="Ocultar valores">
             <i data-lucide="eye" class="h-4 w-4"></i>
@@ -845,7 +1238,7 @@
     </div>
 
     <!-- Mobile Content -->
-    <div id="mobViewContainer" class="flex-1 px-3.5 pt-3 pb-24 space-y-3.5"></div>
+    <div id="mobViewContainer" class="flex-1 px-3.5 pt-3 space-y-3.5" style="padding-bottom: calc(96px + env(safe-area-inset-bottom));"></div>
   </div>
 
   <!-- Mobile Bottom Navigation Dock (5 clean primary destinations) -->
@@ -1398,11 +1791,11 @@
     function applyTheme(mode, redraw = true) {
       const dark = mode === 'dark';
       document.documentElement.classList.toggle('dark', dark);
-      const _tcm = document.getElementById('themeColorMeta'); if (_tcm) _tcm.setAttribute('content', dark ? '#202020' : '#F3F3F3');
+      const _tcm = document.getElementById('themeColorMeta'); if (_tcm) _tcm.setAttribute('content', dark ? '#0E1015' : '#EEF2F7');
       const b = document.getElementById('themeToggleBtn');
       if (b) b.innerHTML = `<i data-lucide="${dark?'sun':'moon'}" class="h-4 w-4"></i>`;
       if (window.lucide) lucide.createIcons();
-      if (redraw && typeof currentTab === 'string' && currentTab === 'graficos') renderCharts();
+      if (redraw && typeof currentTab === 'string') { if (currentTab === 'graficos') renderCharts(); if (currentTab === 'lancamentos') renderDashBentoWidgets(); }
     }
 
     let state = loadState();
@@ -1557,26 +1950,138 @@
       }).join('');
     }
 
+    let dashMiniChart = null;
+
+    function renderDashBentoWidgets() {
+      const m = state.months[currentMonth], t = getMonthTotals(currentMonth);
+      if (!m) return;
+
+      // 1. Mini Dual-Line Area Chart (Fluxo mensal)
+      const canvas = document.getElementById('dashMiniTrendChart');
+      if (canvas && window.Chart) {
+        const idx = state.order.indexOf(currentMonth);
+        const start = Math.max(0, idx - 5);
+        const end = Math.min(state.order.length, start + 7);
+        const keys = state.order.slice(start, end);
+        const dark = isDark();
+        const lineGanhos = dark ? '#96B0DC' : '#7C97C9';
+        const lineGastos = dark ? '#E29E9B' : '#D0827F';
+        const gridColor = dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)';
+        const tickColor = dark ? '#A1A1AA' : '#52525B';
+
+        const ctx = canvas.getContext('2d');
+        const gradG = ctx.createLinearGradient(0, 0, 0, 180);
+        gradG.addColorStop(0, dark ? 'rgba(143,174,240,0.28)' : 'rgba(120,155,232,0.28)');
+        gradG.addColorStop(1, 'rgba(120,155,232,0)');
+        const gradD = ctx.createLinearGradient(0, 0, 0, 180);
+        gradD.addColorStop(0, dark ? 'rgba(238,126,119,0.24)' : 'rgba(220,100,93,0.22)');
+        gradD.addColorStop(1, 'rgba(220,100,93,0)');
+
+        if (dashMiniChart) dashMiniChart.destroy();
+        dashMiniChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: keys.map(k => (state.months[k]?.label || k).split(' ')[0]),
+            datasets: [
+              {
+                label: 'Ganhos',
+                data: keys.map(k => Number(getMonthTotals(k).ganhos.toFixed(2))),
+                borderColor: lineGanhos,
+                backgroundColor: gradG,
+                borderWidth: 2,
+                tension: 0.42,
+                fill: true,
+                pointRadius: keys.map(k => k === currentMonth ? 4 : 2),
+                pointBackgroundColor: lineGanhos,
+                pointHoverRadius: 5
+              },
+              {
+                label: 'Gastos',
+                data: keys.map(k => Number(getMonthTotals(k).gastos.toFixed(2))),
+                borderColor: lineGastos,
+                backgroundColor: gradD,
+                borderWidth: 1.8,
+                tension: 0.42,
+                fill: true,
+                pointRadius: keys.map(k => k === currentMonth ? 4 : 2),
+                pointBackgroundColor: lineGastos,
+                pointHoverRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#262C3B',
+                titleColor: '#FFFFFF',
+                bodyColor: '#E4E4E7',
+                padding: 10,
+                cornerRadius: 10,
+                callbacks: { label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y)}` }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10, weight: '600' } } },
+              y: { display: false, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+
+      // 2. Progresso do Mês (Concentric SVG Rings)
+      const pctPaid = t.gastos > 0 ? Math.min(100, Math.round((t.pagoGastos / t.gastos) * 100)) : 100;
+      const pctRecv = t.ganhos > 0 ? Math.min(100, Math.round((t.pagoGanhos / t.ganhos) * 100)) : 100;
+      const pctPend = Math.max(0, 100 - pctPaid);
+      const pEl = document.getElementById('dashProgressPct');
+      if (pEl) pEl.textContent = `${pctPaid}%`;
+      const ringEl = document.getElementById('dashRadialRing');
+      if (ringEl) {
+        const dark = isDark();
+        const c1 = dark ? '#96B0DC' : '#7C97C9';
+        const c2 = dark ? '#E29E9B' : '#D0827F';
+        const c3 = dark ? '#F5F7FA' : '#2C3344';
+        const trk = dark ? 'rgba(255,255,255,0.08)' : '#F1F2F4';
+        const arc = (r, p, col) => {
+          const circ = 2 * Math.PI * r;
+          const off = circ * (1 - Math.max(0.02, p / 100));
+          return `<circle cx="44" cy="44" r="${r}" fill="none" stroke="${trk}" stroke-width="5.5"/>` +
+                 `<circle cx="44" cy="44" r="${r}" fill="none" stroke="${col}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 44 44)"/>`;
+        };
+        ringEl.innerHTML = `<svg viewBox="0 0 88 88" class="w-full h-full">
+          ${arc(38, pctPaid, c1)}
+          ${arc(30, pctRecv, c2)}
+          ${arc(22, pctPend, c3)}
+          <text x="44" y="48" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="800" fill="${c1}">${pctPaid}%</text>
+        </svg>`;
+      }
+
+    }
+
     function renderKPIs() {
       const m = state.months[currentMonth], t = getMonthTotals(currentMonth);
       document.getElementById('kpiAReceber').textContent = fmt(t.pendGanhos);
-      document.getElementById('kpiGanhosTotal').textContent = `Total: ${fmt(t.ganhos)}`;
-      document.getElementById('kpiGanhosBar').style.width = `${t.ganhos>0?Math.min(100,Math.round((t.pagoGanhos/t.ganhos)*100)):0}%`;
+      const _kgt = document.getElementById('kpiGanhosTotal'); if (_kgt) _kgt.textContent = `Total: ${fmt(t.ganhos)}`;
+      const _kgb = document.getElementById('kpiGanhosBar'); if (_kgb) _kgb.style.width = `${t.ganhos>0?Math.min(100,Math.round((t.pagoGanhos/t.ganhos)*100)):0}%`;
       document.getElementById('kpiAPagar').textContent = fmt(t.pendGastos);
-      document.getElementById('kpiGastosTotal').textContent = `Total: ${fmt(t.gastos)}`;
-      document.getElementById('kpiGastosBar').style.width = `${t.gastos>0?Math.min(100,Math.round((t.pagoGastos/t.gastos)*100)):0}%`;
+      const _kdt = document.getElementById('kpiGastosTotal'); if (_kdt) _kdt.textContent = fmt(t.gastos);
+      const _kdb = document.getElementById('kpiGastosBar'); if (_kdb) _kdb.style.width = `${t.gastos>0?Math.min(100,Math.round((t.pagoGastos/t.gastos)*100)):0}%`;
 
       const hero = document.getElementById('kpiSaldoCard'), pos = t.resultado >= 0;
       hero.classList.toggle('is-neg', !pos);
       document.getElementById('kpiSaldo').textContent = fmt(t.resultado);
       document.getElementById('kpiSaldoTag').textContent = pos ? 'Positivo' : 'Negativo';
       document.getElementById('kpiSaldoSub').textContent = pos ? 'Positivo' : 'Negativo';
-      document.getElementById('kpiSaldoFinal').textContent = `Inicial: ${fmt(t.sa)}`;
+      document.getElementById('kpiSaldoFinal').textContent = fmt(t.sa);
       document.getElementById('kpiSaldoRatioBar').style.width = `${t.ganhos>0?Math.min(100,Math.max(8,Math.round((t.ganhos/(t.ganhos+t.gastos))*100))):50}%`;
 
       document.getElementById('saldoAntHeaderLabel').textContent = m.saldoAnteriorLabel || 'CONTAS';
       document.getElementById('saldoAntHeaderVal').textContent = fmt(t.sa);
-      document.getElementById('editSaldoAntMobTab').textContent = `${String(m.saldoAnteriorLabel||'CONTAS').toUpperCase()}: ${fmt(t.sa).replace('R$ ','R$')}`;
+      const _em = document.getElementById('editSaldoAntMobTab'); if (_em) _em.textContent = `${String(m.saldoAnteriorLabel||'CONTAS').toUpperCase()}: ${fmt(t.sa).replace('R$\u00a0','R$')}`;
+      renderDashBentoWidgets();
     }
 
     function getDueUrgency(dayNum) {
@@ -2223,8 +2728,8 @@
       trendChart = new Chart(document.getElementById('trendChart').getContext('2d'), {
         type:'bar',
         data:{ labels:keys.map(k=>state.months[k].label), datasets:[
-          { label:'Ganhos', data:keys.map(k=>Number(getMonthTotals(k).ganhos.toFixed(2))), backgroundColor:dark?'#10B981':'#059669', borderRadius:5, maxBarThickness:28 },
-          { label:'Gastos', data:keys.map(k=>Number(getMonthTotals(k).gastos.toFixed(2))), backgroundColor:dark?'#FB7185':'#E11D48', borderRadius:5, maxBarThickness:28 }
+          { label:'Ganhos', data:keys.map(k=>Number(getMonthTotals(k).ganhos.toFixed(2))), backgroundColor:dark?'#96B0DC':'#7C97C9', borderRadius:8, maxBarThickness:28 },
+          { label:'Gastos', data:keys.map(k=>Number(getMonthTotals(k).gastos.toFixed(2))), backgroundColor:dark?'#E29E9B':'#D0827F', borderRadius:8, maxBarThickness:28 }
         ]},
         options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top',align:'end',labels:{color:tick,boxWidth:10,font:{family:'Plus Jakarta Sans',size:12}}},tooltip:{callbacks:{label:(ctx)=>`${ctx.dataset.label}: ${fmt(ctx.parsed.y)}`}}}, scales:{x:{grid:{display:false},ticks:{color:tick,font:{family:'JetBrains Mono',size:11}}},y:{border:{display:false},grid:{color:grid},ticks:{color:tick,font:{family:'JetBrains Mono',size:11},callback:v=>hideValues?'••••':(v>=1000?`R$${(v/1000).toFixed(0)}k`:`R$${v}`)}}} }
       });
@@ -2320,6 +2825,9 @@
       ['lancamentos','agenda','cartoes','emprestimos','categorias','resumo','graficos'].forEach(t => document.getElementById(`panel-${t}`).classList.toggle('hidden', t!==tab));
       if (tab==='agenda') renderCalendar();
       document.getElementById('kpiSummarySection')?.classList.toggle('hidden', tab!=='lancamentos');
+      const _gMap = { lancamentos:'Olá, Finanças!', agenda:'Agenda', cartoes:'Cartões', emprestimos:'Empréstimos', categorias:'Categorias', resumo:'Resumo mensal', graficos:'Gráficos' };
+      const _gt = document.getElementById('dashGreetingTitle'); if (_gt) _gt.textContent = _gMap[tab] || 'Trocado';
+      if (tab === 'lancamentos') setTimeout(() => renderDashBentoWidgets(), 20);
       document.querySelectorAll('.nav-tab[data-tab]').forEach(b => b.classList.toggle('is-active', b.dataset.tab===tab));
       document.querySelectorAll('.mob-pill-btn[data-mob-tab]').forEach(b => {
         b.classList.toggle('is-active', b.dataset.mobTab===tab);
@@ -2367,10 +2875,10 @@
     }
 
     function updateFilterPills() {
-      document.querySelectorAll('.filter-pill').forEach(b => { b.className = b.dataset.filter===currentFilter ? 'filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold btn-primary' : 'filter-pill shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium btn-ghost'; });
+      document.querySelectorAll('.filter-pill').forEach(b => { b.className = b.dataset.filter===currentFilter ? 'filter-pill shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold btn-primary' : 'filter-pill shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold btn-ghost'; });
     }
     function updateYearPills() {
-      document.querySelectorAll('.year-pill').forEach(b => { b.className = b.dataset.year===currentYearFilter ? 'year-pill px-2.5 py-1 text-xs font-bold rounded-md btn-primary' : 'year-pill px-2.5 py-1 text-xs font-semibold rounded-md txt-2'; });
+      document.querySelectorAll('.year-pill').forEach(b => { b.className = b.dataset.year===currentYearFilter ? 'year-pill px-2.5 py-1 text-xs font-semibold rounded-md btn-primary' : 'year-pill px-2.5 py-1 text-xs font-semibold rounded-md txt-2'; });
     }
 
     function handleEntryAction(e) {
@@ -2478,8 +2986,6 @@
     document.getElementById('newEntryBtn').addEventListener('click',()=>{ openNewEntry('gasto'); if(currentTab==='lancamentos') document.getElementById('entryDia').value=selectedCalDay; });
     
 
-    document.getElementById('sidePrivacyProxyBtn')?.addEventListener('click', () => document.getElementById('privacyToggleBtn')?.click());
-    document.getElementById('sideThemeProxyBtn')?.addEventListener('click', () => document.getElementById('themeToggleBtn')?.click());
     document.addEventListener('click', (ev) => {
       if (ev.target.closest('[data-toggle-status]')) return;
       const oc = ev.target.closest('[data-open-card]');
@@ -2499,12 +3005,17 @@
       document.body.classList.toggle('hide-values', hideValues);
       const pb=document.getElementById('privacyToggleBtn');
       if(pb){ pb.innerHTML=`<i data-lucide="${hideValues?'eye-off':'eye'}" class="h-4 w-4"></i>`; pb.title=hideValues?'Mostrar valores':'Ocultar valores'; }
-      const spb=document.getElementById('sidePrivacyProxyBtn'); if(spb){ spb.innerHTML=`<i data-lucide="${hideValues?'eye-off':'eye'}" class="h-[18px] w-[18px]"></i>`; }
       const mpb=document.getElementById('mobPrivacyProxyBtn');
       if(mpb){ mpb.innerHTML=`<i data-lucide="${hideValues?'eye-off':'eye'}" class="h-4 w-4"></i>`; }
       if(shouldRender !== false){
-        window.addEventListener('resize', () => {
+        if(typeof currentTab !== 'undefined' && currentTab === 'graficos') renderCharts();
+      }
+      if(window.lucide) lucide.createIcons();
+    }
+
+    window.addEventListener('resize', () => {
       if (trendChart) trendChart.resize();
+      if (dashMiniChart) dashMiniChart.resize();
       if (categoryChart) categoryChart.resize();
     });
 
@@ -2535,6 +3046,114 @@
       };
       document.addEventListener('pointerdown', onFirstGesture, { once: true });
       document.addEventListener('keydown', onFirstGesture, { once: true });
+    })();
+
+
+    // === SIDEBAR POINTER DRAG & DROP REORDER (PERSISTED IN LOCALSTORAGE) ===
+    (function initSidebarDragDrop() {
+      const NAV_ORDER_KEY = 'trocado_nav_order_v1';
+      const nav = document.getElementById('sortableSidebarNav');
+      if (!nav) return;
+
+      // Restore saved order
+      try {
+        const saved = JSON.parse(localStorage.getItem(NAV_ORDER_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length) {
+          saved.forEach(tab => {
+            const btn = nav.querySelector(`[data-tab="${tab}"]`);
+            if (btn) nav.appendChild(btn);
+          });
+        }
+      } catch {}
+
+      let activeBtn = null;
+      let startY = 0;
+      let startOrder = '';
+      let isDragging = false;
+      let suppressClick = false;
+      let activePointerId = null;
+
+      function getOrderStr() {
+        return [...nav.querySelectorAll('[data-tab]')].map(b => b.dataset.tab).join(',');
+      }
+
+      function saveOrder() {
+        try {
+          const order = [...nav.querySelectorAll('[data-tab]')].map(b => b.dataset.tab);
+          localStorage.setItem(NAV_ORDER_KEY, JSON.stringify(order));
+        } catch {}
+      }
+
+      nav.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const btn = e.target.closest('[data-tab]');
+        if (!btn || !nav.contains(btn)) return;
+        activeBtn = btn;
+        activePointerId = e.pointerId;
+        startY = e.clientY;
+        startOrder = getOrderStr();
+        isDragging = false;
+      });
+
+      function onPointerMove(e) {
+        if (!activeBtn || e.pointerId !== activePointerId) return;
+        const dy = e.clientY - startY;
+        if (!isDragging && Math.abs(dy) > 5) {
+          isDragging = true;
+          activeBtn.classList.add('is-dragging');
+          document.body.style.cursor = 'grabbing';
+        }
+        if (!isDragging) return;
+        e.preventDefault();
+
+        // Live reorder based on pointer Y vs sibling midpoints
+        const siblings = [...nav.querySelectorAll('[data-tab]')].filter(el => el !== activeBtn);
+        let inserted = false;
+        for (const sib of siblings) {
+          const rect = sib.getBoundingClientRect();
+          if (e.clientY < rect.top + rect.height / 2) {
+            if (activeBtn.nextElementSibling !== sib) {
+              nav.insertBefore(activeBtn, sib);
+            }
+            inserted = true;
+            break;
+          }
+        }
+        if (!inserted && nav.lastElementChild !== activeBtn) {
+          nav.appendChild(activeBtn);
+        }
+      }
+
+      function finishDrag(e) {
+        if (!activeBtn) return;
+        if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+        activeBtn.classList.remove('is-dragging');
+        document.body.style.cursor = '';
+
+        if (isDragging) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 150);
+          if (getOrderStr() !== startOrder) {
+            saveOrder();
+            showToast('Ordem do menu salva!');
+          }
+        }
+        activeBtn = null;
+        activePointerId = null;
+        isDragging = false;
+      }
+
+      window.addEventListener('pointermove', onPointerMove, { passive: false });
+      window.addEventListener('pointerup', finishDrag);
+      window.addEventListener('pointercancel', finishDrag);
+
+      // Block accidental tab switch right after dragging
+      nav.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
     })();
 
     renderAll();
@@ -2679,7 +3298,6 @@
 
     // === DEDICATED MOBILE APP CONTROLLER ===
     (function initMobileApp() {
-      if (window.matchMedia && window.matchMedia('(min-width: 768px)').matches) return;
       let mTab = 'inicio';
       let mSeg = 'todos'; // todos | ganhos | gastos | pendente | pago
       let mSearch = '';
@@ -2753,10 +3371,10 @@
             <div class="mob-hero-card p-4 space-y-3 ${t.resultado<0?'is-neg':''}">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">Saldo do mês</span>
-                <span class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-white/20">${t.resultado>=0?'Positivo':'Negativo'}</span>
+                <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold" style="background:${t.resultado>=0?'var(--blue-soft-bg)':'var(--coral-soft)'};color:${t.resultado>=0?'var(--sage)':'var(--coral)'}">${t.resultado>=0?'Positivo':'Negativo'}</span>
               </div>
               <p class="mono text-2xl font-extrabold">${fmt(t.resultado)}</p>
-              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/20 text-xs">
+              <div class="grid grid-cols-2 gap-2 pt-2.5 border-t bdr text-xs">
                 <div><span class="opacity-75 text-[10px] uppercase block">Falta receber</span><span class="mono font-bold">${fmt(t.pendGanhos)}</span></div>
                 <div class="text-right"><span class="opacity-75 text-[10px] uppercase block">Falta pagar</span><span class="mono font-bold">${fmt(t.pendGastos)}</span></div>
               </div>
@@ -2938,7 +3556,20 @@
       // Top bar actions
       document.getElementById('mobPrevM')?.addEventListener('click',()=>{const i=state.order.indexOf(currentMonth);if(i>0){currentMonth=state.order[i-1];renderAll();renderMobileBody();}});
       document.getElementById('mobNextM')?.addEventListener('click',()=>{const i=state.order.indexOf(currentMonth);if(i<state.order.length-1){currentMonth=state.order[i+1];renderAll();renderMobileBody();}});
-      document.getElementById('mobPickM')?.addEventListener('click',(e)=>document.getElementById('monthPickerBtnMob')?.click());
+      document.getElementById('mobPickM')?.addEventListener('click',(e)=>{
+        e.stopPropagation();
+        const mp = document.getElementById('monthPickerPopover');
+        const btn = document.getElementById('mobPickM');
+        if (mp && btn) {
+          if (typeof renderMonthPicker === 'function') renderMonthPicker();
+          mp.classList.toggle('hidden');
+          const r = btn.getBoundingClientRect();
+          mp.style.position = 'fixed';
+          mp.style.top = (r.bottom + 8) + 'px';
+          mp.style.left = Math.max(12, Math.min(window.innerWidth - 272, r.left + r.width/2 - 130)) + 'px';
+          mp.style.zIndex = '60';
+        }
+      });
       document.getElementById('mobSaldoPillBtn')?.addEventListener('click',openSaldoModal);
       document.getElementById('mobAlertsBtn2')?.addEventListener('click',(e)=>{e.stopPropagation();document.getElementById('alertsPopover')?.classList.toggle('hidden');});
       document.getElementById('mobPrivBtn2')?.addEventListener('click',()=>{document.getElementById('privacyToggleBtn')?.click();renderMobileBody();});
@@ -2947,15 +3578,18 @@
       document.getElementById('mobExpCsv')?.addEventListener('click',()=>document.getElementById('exportCsvBtn')?.click());
       document.getElementById('mobResetBtn')?.addEventListener('click',()=>document.getElementById('resetDataBtn')?.click());
 
+      // Expose global sync hook so renderAll() / Cloud Sync / modals always update mobile view
+      window.__syncMobileApp = renderMobileBody;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 768) renderMobileBody();
+      });
+      window.addEventListener('orientationchange', () => setTimeout(renderMobileBody, 120));
+
       // Keep mobile view in sync after modal saves
       document.getElementById('entryForm')?.addEventListener('submit',()=>setTimeout(renderMobileBody,60));
       renderMobileBody();
     })();
 
-        if(typeof currentTab !== 'undefined' && currentTab === 'graficos') renderCharts();
-      }
-      if(window.lucide) lucide.createIcons();
-    }
     applyPrivacy(hideValues, false);
     document.getElementById('privacyToggleBtn').addEventListener('click',()=>{
       const next = !hideValues;
@@ -3010,6 +3644,8 @@
     document.getElementById('exportJsonBtn').addEventListener('click',()=>{ const b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`trocado_backup_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(u);showToast('Backup JSON exportado.'); });
     document.getElementById('exportCsvBtn').addEventListener('click',()=>{ const rows=[['Mes','Tipo','Dia','Descricao','Categoria','Parcela','Valor','Status']]; state.order.forEach(k=>{const m=state.months[k];m.ganhos.forEach(x=>rows.push([m.label,'Ganho',x.dia||'',`"${(x.descricao||'').replace(/"/g,'""')}"`,x.categoria||'','',String(x.valor).replace('.',','),x.status]));m.gastos.forEach(x=>rows.push([m.label,'Gasto',x.dia||'',`"${(x.descricao||'').replace(/"/g,'""')}"`,x.categoria||'',x.parcela||'',String(x.valor).replace('.',','),x.status]));}); const b=new Blob(['\uFEFF'+rows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8;'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`trocado_${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(u);showToast('CSV exportado.'); });
     document.getElementById('importJsonInput').addEventListener('change',(e)=>{ const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p||!p.months||!Array.isArray(p.order))throw new Error();state=ensureStateShape(p);currentMonth=state.months[currentMonth]?currentMonth:state.order[state.order.length-1];saveState();renderAll();showToast('Backup importado!');}catch{showToast('JSON inválido.');}e.target.value='';};r.readAsText(f); });
+    document.getElementById('dashDownloadCsvBtn')?.addEventListener('click', () => document.getElementById('exportCsvBtn')?.click());
+    document.getElementById('dashQuickJsonBtn')?.addEventListener('click', () => document.getElementById('exportJsonBtn')?.click());
     document.getElementById('resetDataBtn').addEventListener('click',()=>askConfirm('Restaurar planilha','Apagar alterações locais e recarregar DESPESAS.xlsx?',()=>{state=ensureStateShape(clone(INITIAL_DATA));currentMonth=state.months['2026-12']?'2026-12':state.order[state.order.length-1];currentYearFilter='2026';updateYearPills();saveState();renderAll();showToast('Dados restaurados.');}));
 
     document.getElementById('kpiGanhosCard').addEventListener('click',()=>{currentFilter=currentFilter==='ganhos'?'todos':'ganhos';updateFilterPills();if(currentTab!=='lancamentos')switchTab('lancamentos');renderEntries();if(window.lucide)lucide.createIcons();});
@@ -3022,7 +3658,7 @@
       const arrow = currentSortDir === 'asc' ? '↑' : '↓';
       document.querySelectorAll('.sort-pill').forEach(b => {
         const k = b.dataset.sort, act = k === currentSort;
-        b.className = act ? 'sort-pill rounded-md px-2.5 py-1 text-xs font-bold btn-primary' : 'sort-pill rounded-md px-2.5 py-1 text-xs font-medium txt-2';
+        b.className = act ? 'sort-pill rounded-full px-2.5 py-1 text-xs font-semibold btn-primary min-w-[62px] text-center' : 'sort-pill rounded-full px-2.5 py-1 text-xs font-semibold txt-2 min-w-[62px] text-center';
         b.textContent = act ? `${labels[k]} ${arrow}` : labels[k];
       });
     };
