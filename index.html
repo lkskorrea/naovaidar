@@ -394,9 +394,13 @@
     /* === MOBILE APP POLISH (FULL CONFIG) === */
     @media (max-width: 767.98px) {
       html {
+        font-size: 16px !important;
         overflow-y: auto;
         scrollbar-gutter: auto;
       }
+      .mob-pill-btn svg { width: 19px; height: 19px; }
+      .mob-pill-btn span { font-size: 11px !important; font-weight: 600; }
+      #mobViewContainer input[type="search"], #mobViewContainer input[type="text"], #mobViewContainer select { font-size: 16px; }
       html, body {
         width: 100%;
         max-width: 100vw;
@@ -452,7 +456,8 @@
         background: var(--surface);
         border: 1px solid rgba(255,255,255,0.85);
         border-radius: 18px;
-        padding: 12px 14px;
+        padding: 14px 16px;
+        min-height: 68px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1204,33 +1209,33 @@
     <!-- Compact Mobile App Top Bar -->
     <div class="mob-app-bar sticky top-0 z-30 px-3.5 pt-2.5 pb-2 space-y-2">
       <div class="flex items-center justify-between gap-2">
-        <button id="mobSaldoPillBtn" type="button" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full panel-alt text-[11px] font-bold mono txt">
+        <button id="mobSaldoPillBtn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full panel-alt text-xs font-bold mono txt shrink-0">
           <span class="txt-3 uppercase text-[9.5px]">CONTAS</span>
           <span id="mobSaldoPillVal" class="txt-sage">R$ 0,00</span>
         </button>
 
         <div class="panel-alt rounded-full p-0.5 inline-flex items-center gap-0.5">
-          <button id="mobPrevM" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2" title="Mês anterior">
+          <button id="mobPrevM" type="button" class="flex h-8 w-8 items-center justify-center rounded-full txt-2" title="Mês anterior">
             <i data-lucide="chevron-left" class="h-4 w-4"></i>
           </button>
-          <button id="mobPickM" type="button" class="h-7 px-2.5 rounded-full text-xs font-bold mono txt inline-flex items-center gap-1">
+          <button id="mobPickM" type="button" class="h-8 px-2 rounded-full text-[13px] font-bold mono txt inline-flex items-center gap-0.5">
             <span id="mobMonthLbl">DEZ 26</span>
             <i data-lucide="chevron-down" class="h-3 w-3 txt-3"></i>
           </button>
-          <button id="mobNextM" type="button" class="flex h-7 w-7 items-center justify-center rounded-full txt-2" title="Próximo mês">
+          <button id="mobNextM" type="button" class="flex h-8 w-8 items-center justify-center rounded-full txt-2" title="Próximo mês">
             <i data-lucide="chevron-right" class="h-4 w-4"></i>
           </button>
         </div>
 
         <div class="flex items-center gap-1">
-          <button id="mobAlertsBtn2" type="button" class="relative flex h-8 w-8 items-center justify-center rounded-full btn-ghost" title="Alertas">
+          <button id="mobAlertsBtn2" type="button" class="relative flex h-9 w-9 items-center justify-center rounded-full btn-ghost" title="Alertas">
             <i data-lucide="bell" class="h-4 w-4"></i>
             <span id="mobAlertsDot2" class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-extrabold text-white flex items-center justify-center" style="background:#D0827F">0</span>
           </button>
-          <button id="mobPrivBtn2" type="button" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost" title="Ocultar valores">
+          <button id="mobPrivBtn2" type="button" class="flex h-9 w-9 items-center justify-center rounded-full btn-ghost" title="Ocultar valores">
             <i data-lucide="eye" class="h-4 w-4"></i>
           </button>
-          <button id="mobThemeBtn2" type="button" class="flex h-8 w-8 items-center justify-center rounded-full btn-ghost" title="Tema">
+          <button id="mobThemeBtn2" type="button" class="flex h-9 w-9 items-center justify-center rounded-full btn-ghost" title="Tema">
             <i data-lucide="moon" class="h-4 w-4"></i>
           </button>
         </div>
@@ -3336,18 +3341,18 @@
         return `
           <div data-m-edit="${type}:${esc(it.id)}" class="mob-entry-card">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl panel-alt mono text-xs font-extrabold txt">${esc(it.dia||'30')}</span>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl panel-alt mono text-sm font-extrabold txt">${esc(it.dia||'30')}</span>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="tag-gray rounded px-1.5 py-0.5 text-[9.5px] font-bold mono shrink-0">${esc(tag)}</span>
-                  <p class="text-xs font-bold txt truncate">${esc(fmtTitle(it.descricao))}</p>
+                  <span class="tag-gray rounded-md px-1.5 py-0.5 text-[10.5px] font-bold mono shrink-0">${esc(tag)}</span>
+                  <p class="text-sm font-bold txt truncate">${esc(fmtTitle(it.descricao))}</p>
                 </div>
-                <p class="text-[11px] txt-3 truncate mt-0.5">${esc(c.nome)}</p>
+                <p class="text-xs txt-3 truncate mt-0.5">${esc(c.nome)}</p>
               </div>
             </div>
             <div class="text-right shrink-0">
-              <p class="mono text-xs font-extrabold ${type==='ganho'?'txt-sage':'txt-coral'}">${type==='ganho'?'+':'-'}${fmt(it.valor).replace('R$\u00a0','R$ ')}</p>
-              <button type="button" data-m-toggle="${type}:${esc(it.id)}" class="mt-1 rounded-md px-2 py-0.5 text-[10px] font-bold" style="${badgeBg}">${badgeTxt}</button>
+              <p class="mono text-sm font-extrabold ${type==='ganho'?'txt-sage':'txt-coral'}">${type==='ganho'?'+':'-'}${fmt(it.valor).replace('R$\u00a0','R$ ')}</p>
+              <button type="button" data-m-toggle="${type}:${esc(it.id)}" class="mt-1 rounded-lg px-2.5 py-1 text-[11px] font-bold" style="${badgeBg}">${badgeTxt}</button>
             </div>
           </div>`;
       }
@@ -3368,27 +3373,27 @@
           ].sort((a,b)=>(parseInt(a.dia,10)||30)-(parseInt(b.dia,10)||30));
 
           container.innerHTML = `
-            <div class="mob-hero-card p-4 space-y-3 ${t.resultado<0?'is-neg':''}">
+            <div class="mob-hero-card p-5 space-y-3.5 ${t.resultado<0?'is-neg':''}">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">Saldo do mês</span>
+                <span class="text-xs font-bold uppercase tracking-wider opacity-85">Saldo do mês</span>
                 <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold" style="background:${t.resultado>=0?'var(--blue-soft-bg)':'var(--coral-soft)'};color:${t.resultado>=0?'var(--sage)':'var(--coral)'}">${t.resultado>=0?'Positivo':'Negativo'}</span>
               </div>
-              <p class="mono text-2xl font-extrabold">${fmt(t.resultado)}</p>
-              <div class="grid grid-cols-2 gap-2 pt-2.5 border-t bdr text-xs">
+              <p class="mono text-[30px] leading-tight font-extrabold">${fmt(t.resultado)}</p>
+              <div class="grid grid-cols-2 gap-3 pt-3 border-t bdr text-sm">
                 <div><span class="opacity-75 text-[10px] uppercase block">Falta receber</span><span class="mono font-bold">${fmt(t.pendGanhos)}</span></div>
                 <div class="text-right"><span class="opacity-75 text-[10px] uppercase block">Falta pagar</span><span class="mono font-bold">${fmt(t.pendGastos)}</span></div>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <button id="mobAddGanhoBtn" type="button" class="btn-sage rounded-xl py-2.5 text-xs font-extrabold">+ Ganho</button>
-              <button id="mobAddGastoBtn" type="button" class="rounded-xl py-2.5 text-xs font-extrabold text-white" style="background:var(--coral)">+ Gasto</button>
+              <button id="mobAddGanhoBtn" type="button" class="btn-sage rounded-2xl py-3 text-sm font-extrabold">+ Ganho</button>
+              <button id="mobAddGastoBtn" type="button" class="rounded-2xl py-3 text-sm font-extrabold text-white" style="background:var(--coral)">+ Gasto</button>
             </div>
 
-            <input id="mobSearchField" type="search" value="${esc(mSearch)}" placeholder="Buscar lançamento..." class="w-full rounded-xl field px-3.5 py-2 text-xs" />
+            <input id="mobSearchField" type="search" value="${esc(mSearch)}" placeholder="Buscar lançamento..." class="w-full rounded-2xl field px-4 py-2.5 text-sm" />
 
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-              ${[['todos','Todos'],['pendente','Pendentes'],['pago','Pagos'],['ganhos','Ganhos'],['gastos','Gastos']].map(([k,l])=>`<button type="button" data-mseg="${k}" class="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold ${mSeg===k?'btn-primary':'btn-ghost'}">${l}</button>`).join('')}
+              ${[['todos','Todos'],['pendente','Pendentes'],['pago','Pagos'],['ganhos','Ganhos'],['gastos','Gastos']].map(([k,l])=>`<button type="button" data-mseg="${k}" class="shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold ${mSeg===k?'btn-primary':'btn-ghost'}">${l}</button>`).join('')}
             </div>
 
             <div class="space-y-2">
@@ -3397,7 +3402,7 @@
 
           document.getElementById('mobAddGanhoBtn')?.addEventListener('click',()=>openNewEntry('ganho'));
           document.getElementById('mobAddGastoBtn')?.addEventListener('click',()=>{openNewEntry('gasto');document.getElementById('entryDia').value=selectedCalDay;});
-          document.getElementById('mobSearchField')?.addEventListener('input',(e)=>{mSearch=e.target.value.trim();renderMobileBody();});
+          document.getElementById('mobSearchField')?.addEventListener('input',(e)=>{mSearch=e.target.value;const pos=e.target.selectionStart||mSearch.length;renderMobileBody();const nf=document.getElementById('mobSearchField');if(nf){nf.focus();try{nf.setSelectionRange(pos,pos);}catch{}}});
           container.querySelectorAll('[data-mseg]').forEach(b=>b.addEventListener('click',()=>{mSeg=b.dataset.mseg;renderMobileBody();}));
         } else if (mTab === 'agenda') {
           const [ys,ms] = currentMonth.split('-'), year = parseInt(ys,10), mIdx = parseInt(ms,10)-1;
